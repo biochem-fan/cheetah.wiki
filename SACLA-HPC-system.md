@@ -45,7 +45,8 @@ If you need more memory, you can use the "smp" queue (-q smp). This queue
 has only one node but you can use up to 32 cores and 1 TB of RAM.
 
 During your beamtime, you can also use hpc01-smp03.hpc.spring8.or.jp.
-It also has 32 cores and 512 GB of RAM. This machine is not available from VPN.
+It also has 32 cores and 512 GB of RAM. This node is not managed by the
+job system. Just ssh to it. This machine is not available from VPN.
 
 ## Parallel queues
 
