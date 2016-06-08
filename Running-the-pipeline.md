@@ -1,12 +1,17 @@
 # Introduction
 
-Here you will process a lysozyme dataset collected at 7 keV. This is a part of datasets used 
-for the S-SAD phasing reported in Acta Cryst. D (2015). Feel free to play with it.
+Here you will process a lysozyme dataset collected at 7 keV. This is a part of datasets 
+used for the S-SAD phasing reported in 
+[Nakane et al, Acta Cryst. D, 2015](http://scripts.iucr.org/cgi-bin/paper?s139900471501857x).
+Feel free to play with it.
 Full datasets (processed by Cheetah) are available at [CXIDB #33](http://www.cxidb.org/id-33.html).
 
-If you are not familiar with CrystFEL, I recommend that you go
+If you are not familiar with CrystFEL, we recommend that you go
 through the [CrystFEL tutorial](http://www.desy.de/~twhite/crystfel/tutorial.html).
 In this tutorial, we focus on SACLA specific issues and omit basics common to LCLS.
+
+**TODO** Write more introduction  
+**TODO** Define runs and tags
 
 # Start the pipeline
 
@@ -41,7 +46,11 @@ to setup a configuration file.
 
 Copy sacla-photon.ini as shown in the console. Basically, you don't have to edit it. 
 If you want to change spot finding paramaters for Cheetah, you can do it here. 
-But as written in Nakane, 2016, JAC, the default parameters work well for almost all cases.
+But as written in [Nakane et al, J. Appl. Cryst., 2016](http://scripts.iucr.org/cgi-bin/paper?zw5001),
+the default parameters work well for almost all cases.
+
+    cp /home/sacla_sfx_app/packages/tools/sacla-photon.ini .
+    cheetah-dispatcher
 
 # Submit jobs
 
