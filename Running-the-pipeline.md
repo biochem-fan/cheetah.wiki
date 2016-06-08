@@ -93,9 +93,12 @@ In your work directory, you will find these files and directories:
 - 266704-2/...
 - ...
 
-Multiple hit images in a processing batch are packed into a big HDF5 file
+All hit images in a processing batch are packed into a big HDF5 file
 (runXXXXXX-Y.h5) to reduce file system overhead.
 
 The images had (1) dark current subtracted and (2) detector gains
 normalized. (2) means that 1 photon corresponds to 10 counts. 
 In other words, the detector gain is 10 by definition.
+
+Although geometry files are generated in each folder, they are all the same; 
+you can use any of them. The detector geometry is constant during your beamtime.
