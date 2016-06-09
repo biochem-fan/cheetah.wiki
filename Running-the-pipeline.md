@@ -87,6 +87,8 @@ detect and submit all runs after the first.
 (e.g. "266711-" ; but do NOT do it now. It will submit more than 150000
 runs from 266711 to the latest runs!)
 
+![Screen shot of Cheetah dispatcher](images/Cheetah-dispatcher.png)
+
 ### Low level fitering
 
 The "MaxI threshold" textbox controls the threshold for the low level fitering (LLF).
@@ -100,8 +102,6 @@ processing in 2014 but no longer necessary because the performance has been impr
 For the details, read [Nakane et al, J. Appl. Cryst., 2016](http://scripts.iucr.org/cgi-bin/paper?zw5001).
 
 ## Monitor the progress
-
-**TODO** Put an screen shot here
 
 You can select multiple rows by clicking with Ctrl keys (as in Explorer or Finder).
 After selection, a right-click shows a menu. "Count sums" tells you the summary.
@@ -121,7 +121,7 @@ You can drag on the histogram with the shift key to choose a region of the histo
 Select the main peaks in a, b, c, alpha, beta and gamma panels and press Ctrl-F (or 
 [Tools]-[Fit cell] in the menu).
 
-**TODO** Put an screen shot here
+![Screen shot of cell_explorer](images/Cell-explorer.png)
 
 Here we get the putative cell parameters 39.2 80.4 80.9 89.7 89.55 89.8. Note that these
 values are not very accurate because the diffraction geometry has not been optimized yet.
