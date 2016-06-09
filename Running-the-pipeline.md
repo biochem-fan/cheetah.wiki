@@ -10,6 +10,8 @@ If you are not familiar with CrystFEL, we recommend that you go
 through the [CrystFEL tutorial](http://www.desy.de/~twhite/crystfel/tutorial.html).
 In this tutorial, we focus on SACLA specific issues and omit basics common to LCLS.
 
+**TODO** Describe online and offline pipelines.
+
 ## Data collection
 
 At SACLA, raw images are grouped into runs. Typically, a run consists of
@@ -96,6 +98,67 @@ This is similar to the veto system at LCLS. This was useful to accelerate the
 processing in 2014 but no longer necessary because the performance has been improved.
 
 For the details, read [Nakane et al, J. Appl. Cryst., 2016](http://scripts.iucr.org/cgi-bin/paper?zw5001).
+
+## Monitor the progress
+
+**TODO** Put an screen shot here
+
+You can select multiple rows by clicking with Ctrl keys (as in Explorer or Finder).
+After selection, a right-click shows a menu. "Count sums" tells you the summary.
+
+    Type: normal
+    Total: 54801
+    Processed: 54801
+    Accepted: 54801
+    Hits: 34250 (62.5% of accepted)
+    Indexed: 18621  (54.4% of hits)
+
+## Check the cell parameters
+
+"Check cell" in the right-click menu launches cell_explorer in the CrystFEL suite and show the
+histogram of the cell parameters. You can use the mouse wheel to zoom in or out.
+You can drag on the histogram with the shift key to choose a region of the histogram.
+Select the main peaks in a, b, c, alpha, beta and gamma panels and press Ctrl-F (or 
+[Tools]-[Fit cell] in the menu).
+
+**TODO** Put an screen shot here
+
+Here we get the putative cell parameters 39.2 80.4 80.9 89.7 89.55 89.8. Note that these
+values are not very accurate because the diffraction geometry has not been optimized yet.
+Also note that CrystFEL does not apply Bravais lattice constraints and report the cells
+in the primitive setting.
+
+If you have a CCP4 license, you can use "othercell" by Phil Evans to explore the metric symmetry.
+
+    $ othercell
+    Type cell >>
+    39.2 80.4 80.9 89.7 89.55 89.8
+    Type lattice type >>
+    P
+    Type target cell, or eof (control/D) for no target >>
+    
+    
+    <<<<<<<<<<<
+    
+    Input  cell:
+    39.200080.400080.9000   89.700089.550089.8000
+     - Lattice Type P
+    Lattice point group: P 4 2 2
+     within angular tolerance    3.0 (reset with eg -tol[erance] 5)
+    
+                          Lattice cell:   80.65  80.65  39.20     90.00  90.00  90.00
+    Lattice unit cell after reindexing:   80.40  80.90  39.20     89.55  89.80  89.70
+
+Let's take tetragonal "80.65 80.65 39.20 90.00 90.00 90.00" as the first guess.
+
+## View diffraction images
+
+**TODO** write this
+
+Note that even when multiple rows are selected, you can examine
+images and cell parameters of a single run alone.
+
+**TODO** Fix this
 
 ## Examine the output
 
