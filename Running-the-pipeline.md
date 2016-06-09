@@ -40,13 +40,17 @@ reliable estimate of the dark current.
 First, establish a VPN connection to SACLA. Then log in to the fep node (front end processor).
 If you are on site, you can use hpc01-smp3, which is more powerful.
 
-    ssh -Y yourname@fep # VPN
-    ssh -Y yourname@hpc01-smp03.hpc.spring8.or.jp # on site
+```bash
+ssh -Y yourname@fep # VPN
+ssh -Y yourname@hpc01-smp03.hpc.spring8.or.jp # on site
+````
 
 Next, create and go to your work directory.
 
-    mkdir /work/yourname/cheetah-test
-    cd /work/yourname/cheetah-test
+```bash
+mkdir /work/yourname/cheetah-test
+cd /work/yourname/cheetah-test
+````
 
  **WARNING!** Files under /work is automatically **deleted** one month after final access.
  Copy important files to /UserData/yourname (accessible from xfer2) for
@@ -55,8 +59,10 @@ Next, create and go to your work directory.
 
 Now you are ready to launch "Cheetah dispatcher" GUI.
 
-    source ~sacla_sfx_app/setup.sh
-    cheetah-dispatcher
+```bash
+source ~sacla_sfx_app/setup.sh
+cheetah-dispatcher
+```
 
 If this is the first time you launch Cheetah dispatcher at the directory, Cheetah requests you
 to setup a configuration file.
@@ -71,8 +77,10 @@ If you want to change spot finding paramaters for Cheetah, you can do it here.
 But as written in [Nakane et al, J. Appl. Cryst., 2016](http://scripts.iucr.org/cgi-bin/paper?zw5001),
 the default parameters work well for almost all cases.
 
-    cp /home/sacla_sfx_app/packages/tools/sacla-photon.ini .
-    cheetah-dispatcher
+```bash
+cp /home/sacla_sfx_app/packages/tools/sacla-photon.ini .
+cheetah-dispatcher
+```
 
 ## Submit jobs
 
@@ -128,32 +136,54 @@ values are not very accurate because the diffraction geometry has not been optim
 Also note that CrystFEL does not apply Bravais lattice constraints and report the cells
 in the primitive setting.
 
-If you have a CCP4 license, you can use "othercell" by Phil Evans to explore the metric symmetry.
+If you have a CCP4 license, you can use `othercell` by Phil Evans to explore the metric symmetry.
 
-    $ othercell
-    Type cell >>
-    39.2 80.4 80.9 89.7 89.55 89.8
-    Type lattice type >>
-    P
-    Type target cell, or eof (control/D) for no target >>
-    
-    
-    <<<<<<<<<<<
-    
-    Input  cell:
-    39.200080.400080.9000   89.700089.550089.8000
-     - Lattice Type P
-    Lattice point group: P 4 2 2
-     within angular tolerance    3.0 (reset with eg -tol[erance] 5)
-    
-                          Lattice cell:   80.65  80.65  39.20     90.00  90.00  90.00
-    Lattice unit cell after reindexing:   80.40  80.90  39.20     89.55  89.80  89.70
+```bash
+$ othercell
+Type cell >>
+39.2 80.4 80.9 89.7 89.55 89.8
+Type lattice type >>
+P
+Type target cell, or eof (control/D) for no target >>
+
+
+<<<<<<<<<<<
+
+Input  cell:
+39.200080.400080.9000   89.700089.550089.8000
+ - Lattice Type P
+Lattice point group: P 4 2 2
+ within angular tolerance    3.0 (reset with eg -tol[erance] 5)
+
+                      Lattice cell:   80.65  80.65  39.20     90.00  90.00  90.00
+Lattice unit cell after reindexing:   80.40  80.90  39.20     89.55  89.80  89.70
+```
 
 Let's take tetragonal "80.65 80.65 39.20 90.00 90.00 90.00" as the first guess.
 
 ## View diffraction images
 
-**TODO** write this
+"View hits" in the right-click menu launches the `hdfsee` viewer in CrystFEL with
+several extensions.
+
+![Screen shot of hdfsee](images/HDFsee.jpg)
+
+If indexing has been started, the stream file is loaded. Otherwise, only the image file is loaded.
+With the stream file,  a table is displayed. Here, you can sort images by resolution or number of spots.
+By clicking a row, the selected image can be displayed.
+
+Key bindings are as follows:
+
+    F3 or [View]-[Set binning]     change binning. 2 by default. 1 shows the image in the original size
+    F5 or [View]-[Boost intensity] bigger numbers will darken the image
+    F8 or [View]-[Features]        mark detected spots by black circles, 
+                                   predicted (integrated) spots by red circles
+    F9 or [View]-[Resolution Rings]
+
+Because the diffraction geometry has not been optimized yet, the spots tend to be over-predicted to
+compensate for positional errors.
+
+**TODO** Fix this
 
 Note that even when multiple rows are selected, you can examine
 images and cell parameters of a single run alone.
