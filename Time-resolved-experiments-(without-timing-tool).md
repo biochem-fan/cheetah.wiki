@@ -25,6 +25,8 @@ If you have more than one sensor, you can specify in the `--pd2_name` and `--pd3
 cheetah-dispatcher  --pd1_name=xfel_bl_3_st_4_pd_laser_fitting_peak/voltage
 ```
 
+![Screen shot of Cheetah dispatcher](images/Cheetah-dispatcher-PD.png)
+
 Now you have a new text box in the GUI. Here, you have to specify the threshold to tell
 excited (light, laser-on) images from non-excited (dark, laser-off) images.
 Consult your laser team for the value. If you specify "0" for all photo-diodes,
