@@ -101,7 +101,8 @@ dirax-266719-1-515.stream  1222 744 60.8838
 dirax-266719-1-520.stream  1222 724 59.2471
 ```
 
-Clearly, the distance 50.5 mm or 51.0 mm look promising.
+Clearly, the distance 50.5 mm or 51.0 mm look promising. Examine the distribution of
+cell parameters by `cell_explorer`.
 
 Take the camera length that gave the highest number of indexed images. However, if the distribution is 
 skewed, you should use the value that gave the most symmetrical and sharp distribution.
@@ -113,6 +114,47 @@ Thus, we use 50.5 mm.
 
 If you look carefully, you might notice that the distribution for 50.5 mm are slightly skewed to the left.
 Probably the best value is in between, say, 50.6 or 50.7 mm. If you have time, try these numbers!
+
+Now that we know more accurate cell parameters (remember that they are highly correlated with the detector
+distance), we can update the cell file. Run `othercell` again to get the cell parameters consistent
+with the tetragonal lattice.
+
+```
+$ othercell
+Type cell >>
+78.91 78.92 37.88 90.02 90.03 90.01
+Type lattice type >>
+P
+Type target cell, or eof (control/D) for no target >>
+
+<<<<<<<<<<<
+
+Input  cell: 
+78.910078.920037.8800   90.020090.030090.0100
+ - Lattice Type P
+Lattice point group: P 4 2 2
+ within angular tolerance    3.0 (reset with eg -tol[erance] 5)
+
+                      Lattice cell:   78.92  78.92  37.88     90.00  90.00  90.00
+Lattice unit cell after reindexing:   78.91  78.92  37.88     90.02  90.03  90.01
+```
+
+Let's save the result to `lysozyme-opt.cell`:
+```
+CrystFEL unit cell file version 1.0
+
+lattice_type = tetragonal
+centering = P
+unique_axis = c 
+
+a = 78.92 A
+b = 78.92 A
+c = 37.88 A
+
+al = 90.0 deg
+be = 90.0 deg
+ga = 90.0 deg
+```
 
 ## Optimization of the beam center
 
