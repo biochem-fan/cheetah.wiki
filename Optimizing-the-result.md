@@ -177,8 +177,6 @@ This time, the error was not so big; the pixel size of the MPCCD is 0.050 mm = 5
 
 We will use `sacla-15jan-505-predrefine.geom` in the next steps.
 
-**TODO** Add figure
-
 ## Optimization of spot finding parameters
 
 You can change `--min-gradient`, `--threshold` and `--min-snr` arguments for `indexamajig`. 
