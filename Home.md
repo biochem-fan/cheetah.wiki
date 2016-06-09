@@ -20,6 +20,7 @@ First of all, we recommend **all** users to read the following documentations.
    * [[SACLA HPC system]]
 
 * Advanced topics
+   * [[Online (realtime) analysis]]
    * [[Experimental phasing]]
    * [[Time resolved experiments (without timing tool)]]
    * [[Time resolved experiments (with timing tool)]]
