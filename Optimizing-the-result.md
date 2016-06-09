@@ -224,8 +224,21 @@ qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=200000
 
 Check the results:
 
+```
+$ index_rate *.stream
+dirax-266719-1-th400-gr1000000-snr3.stream  1222 700 57.2831
+dirax-266719-1-th400-gr100000-snr3.stream  1222 781 63.9116
+dirax-266719-1-th400-gr10000-snr3.stream  1222 760 62.1931
+dirax-266719-1-th400-gr1000000-snr5.stream  1222 702 57.4468
+dirax-266719-1-th400-gr200000-snr5.stream  1222 763 62.4386
+dirax-266719-1-th400-gr100000-snr5.stream  1222 766 62.6841
+dirax-266719-1-th400-gr50000-snr5.stream  1222 759 62.1113
+dirax-266719-1-th400-gr25000-snr5.stream  1222 749 61.293
+dirax-266719-1-th400-gr10000-snr5.stream  1222 751 61.4566
+```
 
-**TODO**
+Let's use `threshold` 400, `min-snr` 3 and `min-gradient` 100000.
+If you have time, you can try more. 
 
 ## Optimization of detector metrology
 
