@@ -61,6 +61,8 @@ Below is an example; Suppose the threshold is 0.5.
 Images 103 and 104 are rejected because it is not right after a light image.
 Note that images 202, 203 and 204 are not rejected.
 
+### --submit_dark_to
+
 To work with 10 Hz excitation, add `--submit_dark_to=2`. Now images are classified
 into light, dark1 and dark2.
 
@@ -74,6 +76,32 @@ into light, dark1 and dark2.
     ...
 
 You can go up to `--submit_dark_to=9`.
+
+### --submit_dark_any
+
+If you do not want to separate dark1, dark2, ... but want to keep them together, use `--submit_dark_any=1`.
+Now, no rejection occurs at all.
+
+
+    RESULT     TAG     SIGNAL
+    light       1       0.9
+    dark        2       0.0
+    light       3       1.0
+    dark        4       0.0
+    light       5       0.9
+    dark        6       0.1
+    ...
+    light      101      0.9
+    dark       102      0.1
+    dark       103      0.1 # Excitation laser did not fire for some reason
+    dark       104      0.1
+    light      105      1.0
+    ...
+    light      201      0.9
+    light      202      0.9 # Excitation laser fired for some reason
+    light      203      0.9
+    dark       204      0.1
+    light      205      1.0
 
 ## Analysing the result
 
