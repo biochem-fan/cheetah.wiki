@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 Here you will process a lysozyme dataset collected at 7 keV. This is a part of datasets 
 used for the S-SAD phasing reported in 
@@ -10,10 +10,30 @@ If you are not familiar with CrystFEL, we recommend that you go
 through the [CrystFEL tutorial](http://www.desy.de/~twhite/crystfel/tutorial.html).
 In this tutorial, we focus on SACLA specific issues and omit basics common to LCLS.
 
-**TODO** Write more introduction  
-**TODO** Define runs and tags
+## Data collection
 
-# Start the pipeline
+At SACLA, raw images are grouped into runs. Typically, a run consists of
+150 dark images without X-ray, followed by 5000 exposed images. The dark images are
+used to calculate the dark-current of the detector. Multiple runs are collected as long as
+the sample in the injector lasts. This is different from the standard practice at LCLS,
+where people tend to collect a long run with tens of thousands of images from a sample batch.
+
+    Run 1:  D1 D2 D3 ... D150 E1 E2 E3 ...................... E5000
+    Run 2:  D1 D2 D3 ... D150 E1 E2 E3 ...................... E5000
+    Run 3:  D1 D2 D3 ... D150 E1 E2 E3 ...................... E5000
+    ...
+    
+    (D: dark image, E: exposed image)
+
+A run is identified by a run number, while an image is identified by a tag number.
+
+You can change the number of dark and exposed images in a run by a "Run control GUI".
+However, we recommend you to stick to the default. Since images become available for
+processing only after the run has been completed, making a run bigger increases the
+latency of data processing. You need at least 50 dark images in each run to get a
+reliable estimate of the dark current.
+
+## Start the pipeline
 
 First, establish a VPN connection to SACLA. Then log in to the fep node (front end processor).
 If you are on site, you can use hpc01-smp3, which is more powerful.
@@ -52,7 +72,10 @@ the default parameters work well for almost all cases.
     cp /home/sacla_sfx_app/packages/tools/sacla-photon.ini .
     cheetah-dispatcher
 
-# Submit jobs
+## Submit jobs
+
+Make sure "ST4" is selected; if you are working at the experimental hutch 2 (EH2),
+choose "ST2".
 
 Type "266711-266721" to the "Run ID" text box and click the "Submit" button.
 During your beamtime, you have to specify your own run number, of course.
@@ -62,7 +85,19 @@ detect and submit all runs after the first.
 (e.g. "266711-" ; but do NOT do it now. It will submit more than 150000
 runs from 266711 to the latest runs!)
 
-# Examining the output
+### Low level fitering
+
+The "MaxI threshold" textbox controls the threshold for the low level fitering (LLF).
+Since we do not use LLF nowadays, just leave it 0 (disabled).
+    
+LLF calculates the maximal pixel value within the ROI (region of interest). 
+Cheetah can skip images whose LLF value is less than the threshold.
+This is similar to the veto system at LCLS. This was useful to accelerate the
+processing in 2014 but no longer necessary because the performance has been improved.
+
+For the details, read [Nakane et al, J. Appl. Cryst., 2016](http://scripts.iucr.org/cgi-bin/paper?zw5001).
+
+## Examine the output
 
 In your work directory, you will find these files and directories:
 
@@ -78,7 +113,7 @@ In your work directory, you will find these files and directories:
 - 266702-2/
     - run266702-2.h5
     - ...
--266703-0/
+- 266703-0/
     - 266703.geom
     - run266703-0.h5
     - ...
