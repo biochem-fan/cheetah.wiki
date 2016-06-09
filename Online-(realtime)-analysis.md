@@ -17,6 +17,7 @@ ssh bl3user@xu-bl3-anapc01 # no password needed
 ```
 
 Go to `/xdaq/work/bl3user/` and make a folder for your experiment by copying templates.
+Note that /xdaq is writable only from the online analysis server.
 
 ```bash
 cd /xdaq/work/bl3user/
@@ -60,7 +61,7 @@ cd /xdaq/work/bl3user/yourname/beamtime-2016A
 source ~sacla_sfx_app/setup.sh
 online-plotter &
 ```
+![Screen shot of online_plotter](images/OnlinePlotter-tutorial.png)
 
-Note that /xdaq is writable only from the online analysis server.
-
-**TODO** Put an example
+Red dots and blue dots indicate the number of spots and saturated spots in an image, respectively.
+The blue line indicates the hit rage (running average).
