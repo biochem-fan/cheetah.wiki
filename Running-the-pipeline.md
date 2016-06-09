@@ -183,8 +183,6 @@ Key bindings are as follows:
 Because the diffraction geometry has not been optimized yet, the spots tend to be over-predicted to
 compensate for positional errors.
 
-**TODO** Fix this
-
 Note that even when multiple rows are selected, you can examine
 images and cell parameters of a single run alone.
 
