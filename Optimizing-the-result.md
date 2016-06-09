@@ -13,7 +13,7 @@ experimental hutch 4 but can vary more than 2 mm.
 You can try various camera lengths by changing 'clen' line in 
 the geometry file. We typically try 49.5 mm to 52.5 mm by 0.5 mm.
 
-First, make a clen-test directory and go to it.
+First, make the `clen-test` directory and go to it.
 
 ```bash
 mkdir clen-test
@@ -107,12 +107,12 @@ cell parameters by `cell_explorer`.
 Take the camera length that gave the highest number of indexed images. However, if the distribution is 
 skewed, you should use the value that gave the most symmetrical and sharp distribution.
 
-In this case, the distribution for 51.0 mm has tails to the right and higher SD than the distribution for 50.5 mm.
-Thus, we use 50.5 mm. 
+In this case, the distributions for 51.0 mm have tails to the right and higher SD than the 
+distributions for 50.5 mm. Thus, we use 50.5 mm. 
 
 **TODO** Add screen shots
 
-If you look carefully, you might notice that the distribution for 50.5 mm are slightly skewed to the left.
+If you look carefully, you might notice that the distributions for 50.5 mm are slightly skewed to the left.
 Probably the best value is in between, say, 50.6 or 50.7 mm. If you have time, try these numbers!
 
 Now that we know more accurate cell parameters (remember that they are highly correlated with the detector
@@ -176,17 +176,64 @@ We will use `sacla-15jan-505-predrefine.geom` in the next steps.
 
 ## Optimization of spot finding parameters
 
-You can change --min-gradient, --threshold and --min-snr arguments for indexamajig. 
-We do not use spot lists from Cheetah for indexing.
+You can change `--min-gradient`, `--threshold` and `--min-snr` arguments for `indexamajig`. 
+We use the built-in spot finder in CrystFEL (Zaefferer algorithm) and do not use spot lists 
+from Cheetah for indexing.
 
-It suffices to test parameters on a subset of images (say, 300).
+Let's work under the `zaef-test` directory. Copy the file list and the updated geometry file.
 
-TODO: Add an example
+```bash
+mkdir zaef-test
+cd zaef-test
+cp ../clen-test/266719-1.lst .
+cp ../clen-test/sacla-15jan-505-predrefine.geom .
+```
+
+We use the following job script called `index-dirax-zaef.sh`.
+
+```bash
+#!/bin/bash
+#PBS -o index-dirax-$TARGET-th$THRESH-gr$GRAD.stdout
+#PBS -e index-dirax-$TARGETth$THRESH-gr$GRAD.stderr
+#PBS -l nodes=1:ppn=12
+#PBS -q serial
+
+source ~sacla_sfx_app/setup.sh
+
+if [ -z "$TARGET" -o -z "$THRESH" -o -z "$GRAD" -o -z "$SNR" ]; then
+        echo "please set TARGET, THRESH and GRAD"
+        exit 1
+fi
+
+indexamajig -i $TARGET.lst -o dirax-$TARGET-th$THRESH-gr$GRAD-snr$SNR.stream -j 12 \
+ -g sacla-15jan-505-predrefine.geom -p ../lysozyme-opt.cell --indexing=dirax \
+ --peaks=zaef --threshold=$THRESH --min-gradient=$GRAD --min-snr=$SNR --int-radius=3,4,7
+```
+
+Try several combinations of parameters. We typically use `threshold` 400, `min-snr` 5 and vary `min-gradient`.
+
+```bash
+qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=10000
+qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=25000
+qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=50000
+qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=100000
+qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=200000
+# If you are not using the job system, the syntax will be:
+#  TARGET=266719-1 SNR=5 THRESH=400 GRAD=50000 bash index-dirax-zaef.sh
+```
+
+Check the results:
+
+
+**TODO**
 
 ## Optimization of detector metrology
 
-You can use geoptimiser in the CrystFEL suite:
+You can use `geoptimiser` in the CrystFEL suite:
 
     geoptimiser -i indexed.stream -g original.geom -o optimized.geom -e -c connected -q independent
 
-TODO: write more
+While several hundred images are sufficient for optimizations of the detector distance and 
+spot finding parameters, you should use as many images as possible for `geoptimiser`.
+
+**TODO** write more
