@@ -107,10 +107,14 @@ cell parameters by `cell_explorer`.
 Take the camera length that gave the highest number of indexed images. However, if the distribution is 
 skewed, you should use the value that gave the most symmetrical and sharp distribution.
 
+The distributions for 50.5 mm:
+![Screen shot of cell_explorer for 50.5 mm](images/Cell-explorer-505.png)
+
+The distributions for 51.0 mm:
+![Screen shot of cell_explorer for 51.0 mm](images/Cell-explorer-510.png)
+
 In this case, the distributions for 51.0 mm have tails to the right and higher SD than the 
 distributions for 50.5 mm. Thus, we use 50.5 mm. 
-
-**TODO** Add screen shots
 
 If you look carefully, you might notice that the distributions for 50.5 mm are slightly skewed to the left.
 Probably the best value is in between, say, 50.6 or 50.7 mm. If you have time, try these numbers!
@@ -167,6 +171,7 @@ Mean shifts: dx = 0.03 mm,  dy = 0.03 mm
 Applying corrections to sacla-15jan-505.geom, output filename sacla-15jan-505-predrefine.geom
 default res 20000.000000
 ```
+![Screen shot of detector_shift for 51.0 mm](images/Detector-shift.png)
 
 This time, the error was not so big; the pixel size of the MPCCD is 0.050 mm = 50 um.
 
