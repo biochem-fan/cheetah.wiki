@@ -240,6 +240,11 @@ dirax-266719-1-th400-gr10000-snr5.stream  1222 751 61.4566
 Let's use `threshold` 400, `min-snr` 3 and `min-gradient` 100000.
 If you have time, you can try more. 
 
+NOTE: `--min-snr` for `indexamajig` has nothing to do with `--min-snr` in
+`process_hkl` and `check_hkl`. The former deals with spot finding while
+the latter deals with rejection during merging. **NEVER** use the latter, as
+it significantly biases the result and leads to falsely good data statistics.
+
 ## Optimization of detector metrology
 
 You can use `geoptimiser` in the CrystFEL suite:
