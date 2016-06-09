@@ -109,14 +109,28 @@ skewed, you should use the value that gave the most symmetrical and sharp distri
 In this case, the distribution for 51.0 mm has tails to the right and higher SD than the distribution for 50.5 mm.
 Thus, we use 50.5 mm. 
 
-TODO: Add screen shots
+**TODO** Add screen shots
 
-If you look carefully, the distribution for 50.5 mm are slightly skewed to the left.
+If you look carefully, you might notice that the distribution for 50.5 mm are slightly skewed to the left.
 Probably the best value is in between, say, 50.6 or 50.7 mm. If you have time, try these numbers!
 
 ## Optimization of the beam center
 
-**TODO** Write
+Next, we optimize the beam center by `detector_shift` script in the CrystFEL suite.
+The first argument to the script is the stream file and the second is the geometry file.
+
+```bash
+$ cctbx.python ~sacla_sfx_app/packages/crystfel-0.6.2/scripts/detector-shift dirax-266719-1-505.stream sacla-15jan-505.geom
+Mean shifts: dx = 0.03 mm,  dy = 0.03 mm
+Applying corrections to sacla-15jan-505.geom, output filename sacla-15jan-505-predrefine.geom
+default res 20000.000000
+```
+
+This time, the error was not so big; the pixel size of the MPCCD is 0.050 mm = 50 um.
+
+We will use `sacla-15jan-505-predrefine.geom` in the next steps.
+
+**TODO** Add figure
 
 ## Optimization of spot finding parameters
 
