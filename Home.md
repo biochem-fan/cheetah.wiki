@@ -8,7 +8,7 @@ a member of the facility.
 
 First of all, we recommend **all** users to read the following documentations.
 * [CrystFEL website](http://www.desy.de/~twhite/crystfel/), especially tutorials and best practices.
-* "[Data processing pipeline for serial femtosecond crystallography at SACLA](http://scripts.iucr.org/cgi-bin/paper?zw5001)"  
+* [Data processing pipeline for serial femtosecond crystallography at SACLA](http://scripts.iucr.org/cgi-bin/paper?zw5001)  
   Nakane et al. _J. Appl. Crystallogr._ 49.3 (2016), open access
 
 ## Contents
@@ -20,4 +20,6 @@ First of all, we recommend **all** users to read the following documentations.
    * [[SACLA HPC system]]
 
 * Advanced topics
-   * [[Time resolved experiments]]
+   * [[Experimental phasing]]
+   * [[Time resolved experiments (without timing tool)]]
+   * [[Time resolved experiments (with timing tool)]]
