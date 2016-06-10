@@ -10,7 +10,21 @@ If you are not familiar with CrystFEL, we recommend that you go
 through the [CrystFEL tutorial](http://www.desy.de/~twhite/crystfel/tutorial.html).
 In this tutorial, we focus on SACLA specific issues and omit basics common to LCLS.
 
-**TODO** Describe online and offline pipelines.
+## Online and offline pipeline
+
+As described in [Nakane et al, J. Appl. Cryst., 2016](http://scripts.iucr.org/cgi-bin/paper?zw5001),
+the data processing pipeline consists of the online (realtime) analysis and the offline analysis.
+
+The online analysis monitors the hit rate and detector saturation in realtime. This is discussed in
+[[Online (realtime) analysis]]. The offline pipeline loads recorded images through SACLA API, 
+runs spot finding and converts hit images into the HDF5 format. The outputs can be processed by 
+many programs, including CrystFEL, cppxfel and cctbx.xfel. In this page, we run the offline
+pipeline. In the next page, [[Running CrystFEL]], we run CrystFEL and solve the structure.
+
+The pipeline must be run on the SACLA HPC system. Once hit images have been extracted, 
+you can download them to process them locally. If you do not have a SACLA HPC account, or
+just want to learn how to process the outputs from the pipeline, skip this page and
+read [[Running CrystFEL]].
 
 ## Data collection
 
@@ -174,11 +188,14 @@ By clicking a row, the selected image can be displayed.
 
 Key bindings are as follows:
 
-    F3 or [View]-[Set binning]     change binning. 2 by default. 1 shows the image in the original size
-    F5 or [View]-[Boost intensity] bigger numbers will darken the image
-    F8 or [View]-[Features]        mark detected spots by black circles, 
-                                   predicted (integrated) spots by red circles
-    F9 or [View]-[Resolution Rings]
+-   F3 or [View]-[Set binning]  
+     change binning. 2 by default. 1 shows the image in the original size
+-   F5 or [View]-[Boost intensity]  
+     bigger numbers will darken the image
+-   F8 or [View]-[Features]  
+     mark detected spots by black circles, predicted (integrated) spots by red circles
+-   F9 or [View]-[Resolution Rings]  
+     show resolution rings
 
 Because the diffraction geometry has not been optimized yet, the spots tend to be over-predicted to
 compensate for positional errors.
