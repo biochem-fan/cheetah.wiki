@@ -1,7 +1,7 @@
 ## Introduction
 
 Now that hit images have been written out in the HDF5 format by Cheetah,
-we are ready to index and integrate them CrystFEL. 
+we are ready to index and integrate them CrystFEL.
 
 Why do we run CrystFEL again while the pipeline did it automatically?
 It is to use better parameters. Parameters that affects the data quality
@@ -38,6 +38,13 @@ We will proceed as follows:
 3.   optimize spot finding parameters
 4.   index all images
 5.   refine detector metrology ((Optimizing the result))
+
+## Working locally (another choice)
+
+If you do not have a SACLA HPC account, you can download Cheetah outputs 
+from [CXIDB #33](http://www.cxidb.org/id-33.html). Download several images
+from the `Raw Files` page and extract the corresponding geometry file in the
+`Metadata` archive.
 
 ## Preparing for processing
 
@@ -494,7 +501,7 @@ exit 1
 
 and edit the cell parameters and the space group for `f2mtz`.
 
-```
+```bash
 f2mtz HKLIN $TMPHKL HKLOUT $OUTFILE > out.html << EOF
 TITLE Reflections from CrystFEL
 NAME PROJECT SACLA-SFX CRYSTAL LYSOZYME DATASET 15JANUARY
