@@ -305,4 +305,86 @@ it significantly biases the result and leads to falsely good data statistics.
 
 ## Re-processing of all images
 
-**TODO** write
+OK, let's re-process all images using the optimized parameters.
+Create an `indexing` directory and create the list of image files.
+
+```bash
+mkdir indexing
+cd indexing
+ln -s ../sacla-15jan-505-predrefine.geom
+ls ../{266711..266721}-?/run*.h5 |sort|tee 266711-266721.lst
+```
+
+We can process the images by the following command,
+
+```bash
+# NEVER run this on fep!
+indexamajig -i 266711-266721.lst -o 266711-266721-dirax.stream -j 12 \
+ -g sacla-15jan-505-predrefine.geom \
+ -p ../lysozyme-opt.cell --indexing=dirax \
+ --peaks=zaef --threshold=400 --min-gradient=100000 --min-snr=5 --int-radius=3,4,7
+```
+
+but we can speed up by using one node for each HDF5 file.
+Make a job submission script named `run-index-cmd.sh`:
+
+```bash
+#!/bin/bash
+#PBS -o index-$TARGET-$METHOD.stdout
+#PBS -e index-$TARGET-$METHOD.stderr
+#PBS -l nodes=1:ppn=12
+#PBS -q serial
+
+source ~sacla_sfx_app/setup.sh
+
+if [ $# -eq 2 ]; then
+        TARGET=$1
+        METHOD=$2
+fi
+
+if [ -z "$TARGET" -o -z "$METHOD" ]; then
+	echo "Option: TARGET.h5 METHOD "
+	exit 1
+fi
+
+OUTPUT=`basename $TARGET`
+OUTPUT=${OUTPUT%.h5}
+
+indexamajig -i - -o $OUTPUT-$METHOD.stream -j 12 -g sacla-15jan-505-predrefine.geom \
+ -p ../lysozyme-opt.cell --indexing=$METHOD \
+ --peaks=zaef --threshold=400 --min-gradient=100000 --min-snr=5 --int-radius=3,4,7 <<EOF
+$TARGET
+EOF
+```
+
+and submit jobs using [GNU parallel](http://www.gnu.org/software/parallel/).
+
+```bash
+parallel qsub -d . run-index-cmd.sh -v TARGET={},METHOD=dirax < $TARGET
+
+# This is equivalent to:
+#  while read f; do qsub -d . run-index-cmd.sh -v TARGET=$f,METHOD=dirax; done < 266711-266721.lst
+```
+
+This creates multiple stream files. Concatenate them (this is not necessary for `partialator`).
+You may delete temporary files.
+
+```bash
+cat run{266711..266721}-?-dirax.stream > 266711-266721-dirax.stream
+rm -f run{266711..266721}-?-dirax.stream # or move to somewhere
+rm -fr indexamajig.* # do not do this on fep, otherwise you will be kicked out
+```
+
+Count the numbers of hits and indexed images.
+You can use `index_rate` defined above but `grep -c` is significantly faster
+for a large stream file.
+
+```bash
+$ grep -c Cell 266711-266721-dirax.stream # indexed
+22298
+$ grep -c Event 266711-266721-dirax.stream # hits
+34250
+```
+
+The index rate was 65 %.
+
