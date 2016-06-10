@@ -388,3 +388,130 @@ $ grep -c Event 266711-266721-dirax.stream # hits
 
 The index rate was 65 %.
 
+## Merge the dataset
+
+We can merge the integrated intensities by the following script `process_scale.sh`.
+
+```bash
+#!/bin/bash
+
+inp=$1
+out=${inp%.stream}-scale.hkl
+pg="4/mmm" # Point group. Use 422 to treat Friedel pairs separately
+
+source ~sacla_sfx_app/setup.sh
+
+process_hkl -y $pg --scale --odd-only -i $inp -o ${out}1  &
+process_hkl -y $pg --scale --even-only -i $inp -o ${out}2 &
+process_hkl -y $pg --scale -i $inp -o $out &
+wait
+```
+
+Run this as follows.
+
+```bash
+bash process_scale.sh 266711-266721-dirax.stream
+```
+
+Next, we use `stat.sh` script to calculate merging statistics.
+
+```bash
+#!/bin/bash
+
+inp=$1
+inp1=${1}1
+inp2=${1}2
+basename=${1%.hkl}
+fom="R1I R2 Rsplit CC CCstar"
+pdb="../lysozyme-opt.cell"
+pg="4/mmm"
+highres="1.9"
+
+source ~sacla_sfx_app/setup.sh
+
+if [ ! -d "stat" ]; then
+	mkdir stat
+fi
+
+for mode in $fom
+do
+    compare_hkl $inp1 $inp2 -y $pg -p $pdb --fom=$mode --highres=$highres --nshells=20 --shell-file="stat/${basename}-$mode".dat 2>>stat/${basename}.log
+done
+check_hkl -p $pdb --nshells=20 --highres=$highres -y $pg  --shell-file="stat/${basename}-shells".dat $inp 2>>stat/${basename}.log
+```
+
+Execute it as follows:
+
+```bash
+bash stat.sh 266711-266721-dirax-scale.hkl
+```
+
+The results are in the `stat` directory. Let's examine the CC1/2.
+
+```
+$ cat stat/266711-266721-dirax-scale-CC.dat 
+  1/d centre       CC       nref      d / A   Min 1/nm    Max 1/nm
+     1.097  0.9820064        580       9.12      0.253       1.940
+     2.192  0.9879097        523       4.56      1.940       2.444
+     2.620  0.9890150        517       3.82      2.444       2.797
+     2.938  0.9866000        502       3.40      2.797       3.078
+     3.197  0.9928723        495       3.13      3.078       3.316
+     3.420  0.9908889        504       2.92      3.316       3.524
+     3.616  0.9914794        487       2.77      3.524       3.709
+     3.794  0.9889351        499       2.64      3.709       3.878
+     3.956  0.9909413        490       2.53      3.878       4.033
+     4.105  0.9888152        487       2.44      4.033       4.178
+     4.245  0.9857281        485       2.36      4.178       4.312
+     4.376  0.9860954        489       2.29      4.312       4.439
+     4.499  0.9685527        479       2.22      4.439       4.559
+     4.616  0.9644591        485       2.17      4.559       4.673
+     4.728  0.9478072        491       2.12      4.673       4.782
+     4.834  0.8611027        488       2.07      4.782       4.886
+     4.936  0.8654098        470       2.03      4.886       4.986
+     5.034  0.6223890        499       1.99      4.986       5.082
+     5.128  0.4044454        476       1.95      5.082       5.174
+     5.219  0.1885259        306       1.92      5.174       5.263
+```
+
+So, the resolution extends beyond 2.0 A (detector edge).
+
+## Export the MTZ file
+
+The hkl file merged by `process_hkl` can be exported into the MTZ format by `create-mtz` script
+in the CrystFEL suite. Copy the template and edit the file.
+
+```bash
+cp ~sacla_sfx_app/packages/crystfel-0.6.2/scripts/create-mtz .
+vim create-mtz
+```
+Remove the following lines,
+
+```bash
+# When you've edited the relevant parameters, delete this comment and the following two lines
+echo "You need to edit this script first, to set the space group and cell parameters."
+exit 1
+```
+
+and edit the cell parameters and the space group for `f2mtz`.
+
+```
+f2mtz HKLIN $TMPHKL HKLOUT $OUTFILE > out.html << EOF
+TITLE Reflections from CrystFEL
+NAME PROJECT SACLA-SFX CRYSTAL LYSOZYME DATASET 15JANUARY
+CELL 78.92 78.92 37.88 90 90 90
+SYMM P43212
+SKIP 3
+LABOUT H K L IMEAN SIGIMEAN
+CTYPE  H H H J     Q
+FORMAT '(3(F4.0,1X),F10.2,10X,F10.2)'
+EOF
+```
+Then run the program.
+
+```bash
+./create-mtz 266711-266721-dirax-scale.hkl
+```
+
+This generates `266711-266721-dirax-scale.mtz`, which contains intensities (I).
+You can convert it to structure factor amplitudes (F) by `CTRUNCATE` and solve the
+structure by molecular replacement. Enjoy!
