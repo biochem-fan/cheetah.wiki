@@ -17,6 +17,8 @@ mask = f["/entry/instrument/detector/detectorSpecific/pixel_mask"].value
 f.close()
 
 # Add more masks (horizontal lines in the middle of ASICs)
+# these coordinates are for EIGER 16M
+
 mask[255:261,:] = 1
 mask[806:812,:] = 1
 mask[1357:1363,:] = 1
