@@ -24,3 +24,4 @@ First of all, we recommend **all** users to read the following documentations.
    * [[Experimental phasing]]
    * [[Time resolved experiments (without timing tool)]]
    * [[Time resolved experiments (with timing tool)]]
+   * [[Processing EIGER images in CrystFEL]]
