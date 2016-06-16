@@ -43,7 +43,7 @@ python make_mask.py col1_master.h5 mask.h5
 
 Save the following as `eiger.geom`. Don't forget to replace
 `photon_energy`, `adu_per_eV`, `clen`, `0/corner_x` and `0/corner_y`
-with appropriate values. You might want to write a script to automate this process.
+with appropriate values.
 
 ```
 photon_energy   = 12398 ; 12398 / (/entry/instrument/beam/incident_wavelength)
@@ -71,6 +71,60 @@ max_adu         = 245900 ; /entry/instrument/detector/detectorSpecific/countrate
 0/mask_file = mask.h5
 mask_good = 0x00
 mask_bad  = 0xFF
+```
+If you have many datasets, the following script `generate_eiger_geom.py` might be useful:
+```python
+import h5py
+import sys
+
+if len(sys.argv) != 2:
+    print "Usage: %s master.h5 > eiger.geom"
+    sys.exit(-1)
+
+f = h5py.File(sys.argv[1], "r")
+
+metadata = {}
+metadata["photon_energy"] = 12398.0 / f["/entry/instrument/beam/incident_wavelength"].value
+metadata["adu_per_eV"] = 1 / metadata["photon_energy"]
+metadata["clen"] = f["/entry/instrument/detector/detector_distance"].value
+metadata["max_adu"] = f["/entry/instrument/detector/detectorSpecific/countrate_correction_count_cutoff"].value
+metadata["det_x"] = f["/entry/instrument/detector/detectorSpecific/x_pixels_in_detector"].value - 1
+metadata["det_y"] = f["/entry/instrument/detector/detectorSpecific/y_pixels_in_detector"].value - 1
+metadata["center_x"] = - f["/entry/instrument/detector/beam_center_x"].value
+metadata["center_y"] = - f["/entry/instrument/detector/beam_center_y"].value
+
+f.close()
+
+
+template = """\
+photon_energy   = {photon_energy:.1f} ; 12398 / (/entry/instrument/beam/incident_wavelength)
+adu_per_eV      = {adu_per_eV:.8f} ; 1 / photon_energy
+; adu_per_photon = 1 ; in future versions, you can specify like this
+clen            = {clen:.4f}; /entry/instrument/detector/detector_distance
+res             = 13333.3 ; 1 m / 75 um
+max_adu         = {max_adu:.1f} ; /entry/instrument/detector/detectorSpecific/countrate_correction_count_cutoff
+
+0/min_fs        = 0
+0/max_fs        = {det_x:d} ; /entry/instrument/detector/detectorSpecific/x_pixels_in_detector - 1
+0/min_ss        = 0
+0/max_ss        = {det_y:d} ; /entry/instrument/detector/detectorSpecific/y_pixels_in_detector - 1
+0/corner_x      = {center_x:.2f} ; - /entry/instrument/detector/beam_center_x
+0/corner_y      = {center_y:.2f} ; - /entry/instrument/detector/beam_center_y
+0/fs            = x
+0/ss            = y
+
+0/data = /entry/data/data
+0/dim0 = %
+0/dim1 = ss
+0/dim2 = fs
+
+0/mask = /pixel_mask
+0/mask_file = mask.h5
+mask_good = 0x00
+mask_bad  = 0xFF\
+"""
+
+print template.format(**metadata)
 ```
 
 ## CrystFEL input file list
