@@ -1,0 +1,126 @@
+This has nothing to do with SACLA but may be useful for serial crystallography at synchrotrons.
+
+## Make a pixel mask
+
+Save the following script as `make_mask.py`.
+
+```python
+import h5py
+import sys
+
+if len(sys.argv) != 3:
+    print "Usage: %s master.h5 mask.h5" % sys.argv
+    sys.exit(-1)
+
+f = h5py.File(sys.argv[1], "r")
+mask = f["/entry/instrument/detector/detectorSpecific/pixel_mask"].value
+f.close()
+
+# Add more masks (horizontal lines in the middle of ASICs)
+mask[255:261,:] = 1
+mask[806:812,:] = 1
+mask[1357:1363,:] = 1
+mask[1908:1914,:] = 1
+mask[2459:2465,:] = 1
+mask[3010:3016,:] = 1
+mask[3561:3566,:] = 1
+mask[4112:4118,:] = 1
+
+out = h5py.File(sys.argv[2])
+out["pixel_mask"] = mask
+out.close()
+```
+
+Run this script on `master.h5` to create a mask H5.
+
+```
+python make_mask.py col1_master.h5 mask.h5
+```
+
+## CrystFEL geometry file
+
+Save the following as `eiger.geom`. Don't forget to replace
+`photon_energy`, `adu_per_eV`, `clen`, `0/corner_x` and `0/corner_y`
+with appropriate values. You might want to write a script to automate this process.
+
+```
+photon_energy   = 12398 ; 12398 / (/entry/instrument/beam/incident_wavelength)
+adu_per_eV      =  0.00008065 ; 1 / photon_energy
+; adu_per_photon = 1 ; in future versions, you can specify like this
+clen            = 0.500 ; /entry/instrument/detector/detector_distance
+res             = 13333.3 ; 1 m / 75 um
+max_adu         = 245900 ; /entry/instrument/detector/detectorSpecific/countrate_correction_count_cutoff
+
+0/min_fs        = 0
+0/max_fs        = 4149 ; /entry/instrument/detector/detectorSpecific/x_pixels_in_detector - 1
+0/min_ss        = 0
+0/max_ss        = 4370 ; /entry/instrument/detector/detectorSpecific/y_pixels_in_detector - 1
+0/corner_x      = -1899.33 ; - /entry/instrument/detector/beam_center_x
+0/corner_y      = -2187.37 ; - /entry/instrument/detector/beam_center_y
+0/fs            = x
+0/ss            = y
+
+0/data = /entry/data/data
+0/dim0 = %
+0/dim1 = ss
+0/dim2 = fs
+
+0/mask = /pixel_mask
+0/mask_file = mask.h5
+mask_good = 0x00
+mask_bad  = 0xFF
+```
+
+## CrystFEL input file list
+
+Save the input file list as `test.lst`. 
+Note that you have to specify data_NNNNNN.h5 files, not the master h5 file.
+
+```
+col_1_data_000001.h5
+col_1_data_000002.h5
+col_1_data_000003.h5
+```
+
+## Index and Integrate
+
+You have to make sure that HDF5_PLUGIN_PATH points to the `bitshuffle` plugin.
+The plugin must be linked to the same version of HDF5 library used for CrystFEL.
+The easiest way is to install DIALS, build and run CrystFEL using HDF5 library 
+that came with DIALS.
+
+```bash
+LD_LIBRARY_PATH=$HOME/prog/dials/base/lib:$LD_LIBRARY_PATH
+HDF5_PLUGIN_PATH=$HOME/prog/dials/base/lib
+indexamajig -g eiger.geom -i test.lst -o test.stream --indexing=mosflm \
+ --int-radius=3,4,7 --peaks=zaef --min-gradient=30 --threshold=10 --min-snr=5
+```
+
+## Indexing only hits
+
+In addition to file names, you can specify image numbers in the input list.
+```
+col_1_data_000001.h5 //0
+col_1_data_000001.h5 //30
+col_1_data_000001.h5 //99
+col_1_data_000002.h5 //0
+col_1_data_000002.h5 //45
+```
+Note that image numbers start from 0 in CrystFEL. Since we have 100 frames in a file, 
+this input instructs CrystFEL to process images 1, 31, 100, 101 and 146 (counting from 1).
+
+We can write a script to make the list from Cheetah's log file `frames.txt`.
+
+## Why cannot we use master.h5 instead?
+
+In principle, setting
+```
+0/data = /entry/data/%
+```
+in the geometry file should work. Unfortunately, CrystFEL complains:
+```
+All panels' data and mask entries must have the same number of placeholders.
+Error: Data path ends with a / symbol
+```
+
+This is fixable, but we took the simplest approach in this tutorial.
