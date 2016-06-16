@@ -31,7 +31,7 @@ out["pixel_mask"] = mask
 out.close()
 ```
 
-Run this script on `master.h5` to create a mask H5.
+Run this script on `master.h5` to create a mask h5 file.
 
 ```
 python make_mask.py col1_master.h5 mask.h5
@@ -74,7 +74,7 @@ mask_bad  = 0xFF
 ## CrystFEL input file list
 
 Save the input file list as `test.lst`. 
-Note that you have to specify data_NNNNNN.h5 files, not the master h5 file.
+Note that you have to specify `data_NNNNNN.h5` files, not the `master.h5` file.
 
 ```
 col_1_data_000001.h5
@@ -84,7 +84,7 @@ col_1_data_000003.h5
 
 ## Index and Integrate
 
-You have to make sure that HDF5_PLUGIN_PATH points to the `bitshuffle` plugin.
+Make sure that `HDF5_PLUGIN_PATH` points to the `bitshuffle` plugin.
 The plugin must be linked to the same version of HDF5 library used for CrystFEL.
 The easiest way is to install DIALS, build and run CrystFEL using HDF5 library 
 that came with DIALS.
