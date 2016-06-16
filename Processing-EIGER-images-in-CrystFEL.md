@@ -153,6 +153,11 @@ indexamajig -g eiger.geom -i test.lst -o test.stream --indexing=mosflm \
  --int-radius=3,4,7 --peaks=zaef --min-gradient=30 --threshold=10 --min-snr=5
 ```
 
+Best parameters depend on the dataset, of course. See [[Running CrystFEL]] to learn
+how to optimize parameters. Since the background was cleaner and spot intensites
+were weaker in this fine-sliced EIGER dataset than in MPCCD SFX images, 
+the `threshold` and `min-gradient` are smaller here.
+
 ## Indexing only hits
 
 In addition to file names, you can specify image numbers in the input list.
