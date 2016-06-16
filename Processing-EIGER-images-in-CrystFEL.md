@@ -146,8 +146,9 @@ The easiest way is to install DIALS, build and run CrystFEL using HDF5 library
 that came with DIALS.
 
 ```bash
-LD_LIBRARY_PATH=$HOME/prog/dials/base/lib:$LD_LIBRARY_PATH
-HDF5_PLUGIN_PATH=$HOME/prog/dials/base/lib
+export LD_LIBRARY_PATH=$HOME/prog/dials/base/lib:$LD_LIBRARY_PATH
+export HDF5_PLUGIN_PATH=$HOME/prog/dials/base/lib
+
 indexamajig -g eiger.geom -i test.lst -o test.stream --indexing=mosflm \
  --int-radius=3,4,7 --peaks=zaef --min-gradient=30 --threshold=10 --min-snr=5
 ```
