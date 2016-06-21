@@ -148,6 +148,8 @@ Locations and heights of peaks are printed and saved to `anode.lsa`.
 The map is saved as `anode.pha`. You can open it in Coot. You have to open
 the model file `anode.ent` first so that Coot knows the unit cell parameters.
 
+![anomalous difference map](images/ANODE.png)
+
 ## Solving a structure de novo by Cu-SAD
 
 We use a Cu-SAD dataset at [CXIDB #34](http://www.cxidb.org/id-34.html).
