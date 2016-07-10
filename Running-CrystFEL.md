@@ -139,7 +139,13 @@ and submit jobs:
 for len in `seq 495 5 520`; do qsub -d . index-dirax-clen.sh -v TARGET=266719-1,CLEN=$len; done
 ```
 
-If you are working not on SACLA HPC, but locally, try the following (slower):
+As written before, you cannot `qsub` from working nodes (but can from `hpc01-smp03`). In that case, `ssh` to `fep`:
+
+```bash
+for len in `seq 495 5 520`; do ssh qsub -d $PWD index-dirax-clen.sh -v TARGET=266719-1,CLEN=$len; done
+```
+
+If you are working not on SACLA HPC, but locally, try the following (much slower):
 
 ```bash
 for len in `seq 495 5 520`; do TARGET=266719-1 CLEN=$len bash index-dirax-clen.sh; done
@@ -285,6 +291,8 @@ qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=100000
 qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=200000
 # If you are not using the job system, the syntax will be:
 #  TARGET=266719-1 SNR=5 THRESH=400 GRAD=50000 bash index-dirax-zaef.sh
+# If you are on a working node,
+#  ssh fep qsub -d $PWD index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=200000
 ```
 
 Check the results:
