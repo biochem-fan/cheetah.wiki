@@ -22,11 +22,9 @@ Note that /xdaq is writable only from the online analysis server.
 ```bash
 cd /xdaq/work/bl3user/
 mkdir yourname
-cp /xdaq/work/bl3user/online-cheetah-template yourname/beamtime-2016A
+cp /xdaq/work/bl3user/cheetah.template yourname/beamtime-2016A
 cd yourname/beamtime-2016A
 ```
-
-**FIXME** /xdaq/work/bl3user/online-cheetah-template is not available yet.
 
 Edit the following line in the `sacla-photon-online.ini` to match the photon energy (eV) for
 your experiment.
@@ -36,7 +34,7 @@ defaultphotonenergyev=7000
 ```
 
 Note that this line is used only by the online version of Cheetah. The offline version gets
-this information from the SyncDAQ DB.
+this information from the SyncDAQ DB, so you do not have to edit it.
 
 Execute Cheetah and leave the terminal open.
 
