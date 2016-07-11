@@ -375,7 +375,7 @@ EOF
 and submit jobs using [GNU parallel](http://www.gnu.org/software/parallel/).
 
 ```bash
-parallel qsub -d . run-index-cmd.sh -v TARGET={},METHOD=dirax < $TARGET
+parallel qsub -d . run-index-cmd.sh -v TARGET={},METHOD=dirax < 266711-266721.lst
 
 # This is equivalent to:
 #  while read f; do qsub -d . run-index-cmd.sh -v TARGET=$f,METHOD=dirax; done < 266711-266721.lst
