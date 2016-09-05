@@ -51,10 +51,11 @@ from the `Raw Files` page and extract the corresponding geometry file in the
 You are not allowed to run resource intensive programs (`indexamajig`, `process_hkl`, etc) on fep. 
 If you run `indexamajig` on fep, your connection will be closed.
 
-Run `qsub` on fep to submit an interactive job. The worker node has 12 cores and 24 GB RAM.
+Run `qsub` on fep to submit an interactive job. The worker node has 28 cores and 64 GB RAM but
+you can use only 14 cores at most from an interactive shell.
 
 ```bash
-qsub -I -v DISPLAY -l nodes=1:ppn=12
+qsub -I -v DISPLAY -l nodes=1:ppn=14
 ```
 
 The `-v DISPLAY` option enables you to use GUI applications (like `cell_explorer`).
@@ -119,7 +120,7 @@ Submit indexing jobs. Make index-dirax-clen.sh as follows,
 #!/bin/bash
 #PBS -o index-dirax-$TARGET-$CLEN.stdout
 #PBS -e index-dirax-$TARGET-$CLEN.stderr
-#PBS -l nodes=1:ppn=12
+#PBS -l nodes=1:ppn=14
 #PBS -q serial
 
 source ~sacla_sfx_app/setup.sh
@@ -129,7 +130,7 @@ if [ -z "$TARGET" -o -z "$CLEN" ]; then
         exit 1
 fi
 
-indexamajig -i $TARGET.lst -o dirax-$TARGET-$CLEN.stream -j 12 -g sacla-15jan-$CLEN.geom -p ../lysozyme.cell \
+indexamajig -i $TARGET.lst -o dirax-$TARGET-$CLEN.stream -j 14 -g sacla-15jan-$CLEN.geom -p ../lysozyme.cell \
  --indexing=dirax --peaks=zaef --threshold=400 --min-gradient=40000 --min-snr=5 --int-radius=3,4,7
 ```
 
@@ -266,7 +267,7 @@ We use the following job script called `index-dirax-zaef.sh`.
 #!/bin/bash
 #PBS -o index-dirax-$TARGET-th$THRESH-gr$GRAD.stdout
 #PBS -e index-dirax-$TARGETth$THRESH-gr$GRAD.stderr
-#PBS -l nodes=1:ppn=12
+#PBS -l nodes=1:ppn=14
 #PBS -q serial
 
 source ~sacla_sfx_app/setup.sh
@@ -276,7 +277,7 @@ if [ -z "$TARGET" -o -z "$THRESH" -o -z "$GRAD" -o -z "$SNR" ]; then
         exit 1
 fi
 
-indexamajig -i $TARGET.lst -o dirax-$TARGET-th$THRESH-gr$GRAD-snr$SNR.stream -j 12 \
+indexamajig -i $TARGET.lst -o dirax-$TARGET-th$THRESH-gr$GRAD-snr$SNR.stream -j 14 \
  -g sacla-15jan-505-predrefine.geom -p ../lysozyme-opt.cell --indexing=dirax \
  --peaks=zaef --threshold=$THRESH --min-gradient=$GRAD --min-snr=$SNR --int-radius=3,4,7
 ```
@@ -334,7 +335,7 @@ We can process the images by the following command,
 
 ```bash
 # NEVER run this on fep!
-indexamajig -i 266711-266721.lst -o 266711-266721-dirax.stream -j 12 \
+indexamajig -i 266711-266721.lst -o 266711-266721-dirax.stream -j 14 \
  -g sacla-15jan-505-predrefine.geom \
  -p ../lysozyme-opt.cell --indexing=dirax \
  --peaks=zaef --threshold=400 --min-gradient=100000 --min-snr=5 --int-radius=3,4,7
@@ -347,7 +348,7 @@ Make a job submission script named `run-index-cmd.sh`:
 #!/bin/bash
 #PBS -o index-$TARGET-$METHOD.stdout
 #PBS -e index-$TARGET-$METHOD.stderr
-#PBS -l nodes=1:ppn=12
+#PBS -l nodes=1:ppn=14
 #PBS -q serial
 
 source ~sacla_sfx_app/setup.sh
@@ -365,7 +366,7 @@ fi
 OUTPUT=`basename $TARGET`
 OUTPUT=${OUTPUT%.h5}
 
-indexamajig -i - -o $OUTPUT-$METHOD.stream -j 12 -g sacla-15jan-505-predrefine.geom \
+indexamajig -i - -o $OUTPUT-$METHOD.stream -j 14 -g sacla-15jan-505-predrefine.geom \
  -p ../lysozyme-opt.cell --indexing=$METHOD \
  --peaks=zaef --threshold=400 --min-gradient=100000 --min-snr=5 --int-radius=3,4,7 <<EOF
 $TARGET
