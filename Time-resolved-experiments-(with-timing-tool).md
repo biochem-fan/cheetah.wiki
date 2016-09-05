@@ -29,7 +29,7 @@ Here, `100FS`, `200FS` are the names of the bins.
 Run `partialator` with `--custom-split` option:
 
 ```
-partialator --custom-split=bins.lst -i 266711-266721-dirax.stream -o 266711-266721-dirax.hkl --model=unity -j 12 -n 4 --output-every-cycle
+partialator --custom-split=bins.lst -i 266711-266721-dirax.stream -o 266711-266721-dirax.hkl --model=unity -j 14 -n 4 --output-every-cycle
 ```
 This will create `.hkl` files for each bin and for each iteration, which can be converted to MTZ files by `create-mtz` script. Of course you might want to play with options like `--model=scsphere` (partiality correction, but unstable), `--push-res=1.0`, etc.
 
