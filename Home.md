@@ -4,7 +4,8 @@ This wiki provides useful information for serial femtosecond crystallography (SF
 Please note that this is an **unofficial** documentation; the author is a power user of SACLA but _not_
 a member of the facility.
 
-Due to HPC replacement, the pipeline is temporarily unavailable at SACLA HPC. Hopefully, it will be available again by 9th September 2016.
+Due to the HPC upgrade at the end of August 2016, there might be some glitches. In case of trouble, please
+contact me by mail or through the "Issues" page.
 
 ## References
 
