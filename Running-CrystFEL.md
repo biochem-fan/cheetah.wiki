@@ -118,10 +118,12 @@ Submit indexing jobs. Make index-dirax-clen.sh as follows,
 
 ```bash
 #!/bin/bash
-#PBS -o index-dirax-$TARGET-$CLEN.stdout
-#PBS -e index-dirax-$TARGET-$CLEN.stderr
 #PBS -l nodes=1:ppn=14
 #PBS -q serial
+
+if [ -n "$PBS_O_WORKDIR" -a "$PBS_ENVIRONMENT" != "PBS_INTERACTIVE" ]; then
+ cd $PBS_O_WORKDIR
+fi
 
 source ~sacla_sfx_app/setup.sh
 
@@ -137,13 +139,13 @@ indexamajig -i $TARGET.lst -o dirax-$TARGET-$CLEN.stream -j 14 -g sacla-15jan-$C
 and submit jobs:
 
 ```bash
-for len in `seq 495 5 520`; do qsub -d . index-dirax-clen.sh -v TARGET=266719-1,CLEN=$len; done
+for len in `seq 495 5 520`; do qsub -v TARGET=266719-1,CLEN=$len index-dirax-clen.sh; done
 ```
 
 As written before, you cannot `qsub` from working nodes (but can from `hpc01-smp03`). In that case, `ssh` to `fep`:
 
 ```bash
-for len in `seq 495 5 520`; do ssh qsub -d $PWD index-dirax-clen.sh -v TARGET=266719-1,CLEN=$len; done
+for len in `seq 495 5 520`; do ssh cd $PWD ";" qsub -v TARGET=266719-1,CLEN=$len index-dirax-clen.sh; done
 ```
 
 If you are working not on SACLA HPC, but locally, try the following (much slower):
@@ -265,10 +267,12 @@ We use the following job script called `index-dirax-zaef.sh`.
 
 ```bash
 #!/bin/bash
-#PBS -o index-dirax-$TARGET-th$THRESH-gr$GRAD.stdout
-#PBS -e index-dirax-$TARGETth$THRESH-gr$GRAD.stderr
 #PBS -l nodes=1:ppn=14
 #PBS -q serial
+
+if [ -n "$PBS_O_WORKDIR" -a "$PBS_ENVIRONMENT" != "PBS_INTERACTIVE" ]; then
+ cd $PBS_O_WORKDIR
+fi
 
 source ~sacla_sfx_app/setup.sh
 
@@ -285,15 +289,15 @@ indexamajig -i $TARGET.lst -o dirax-$TARGET-th$THRESH-gr$GRAD-snr$SNR.stream -j 
 Try several combinations of parameters. We typically use `threshold` 400, `min-snr` 5 and vary `min-gradient`.
 
 ```bash
-qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=10000
-qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=25000
-qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=50000
-qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=100000
-qsub -d . index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=200000
+qsub -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=10000 index-dirax-zaef.sh 
+qsub -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=25000 index-dirax-zaef.sh 
+qsub -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=50000 index-dirax-zaef.sh 
+qsub -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=100000 index-dirax-zaef.sh 
+qsub -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=200000 index-dirax-zaef.sh 
 # If you are not using the job system, the syntax will be:
 #  TARGET=266719-1 SNR=5 THRESH=400 GRAD=50000 bash index-dirax-zaef.sh
 # If you are on a working node,
-#  ssh fep qsub -d $PWD index-dirax-zaef.sh -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=200000
+#  ssh fep cd $PWD ";" qsub -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=200000 index-dirax-zaef.sh 
 ```
 
 Check the results:
@@ -346,10 +350,12 @@ Make a job submission script named `run-index-cmd.sh`:
 
 ```bash
 #!/bin/bash
-#PBS -o index-$TARGET-$METHOD.stdout
-#PBS -e index-$TARGET-$METHOD.stderr
 #PBS -l nodes=1:ppn=14
 #PBS -q serial
+
+if [ -n "$PBS_O_WORKDIR" -a "$PBS_ENVIRONMENT" != "PBS_INTERACTIVE" ]; then
+ cd $PBS_O_WORKDIR
+fi
 
 source ~sacla_sfx_app/setup.sh
 
@@ -376,10 +382,10 @@ EOF
 and submit jobs using [GNU parallel](http://www.gnu.org/software/parallel/).
 
 ```bash
-parallel qsub -d . run-index-cmd.sh -v TARGET={},METHOD=dirax < 266711-266721.lst
+parallel qsub -v TARGET={},METHOD=dirax run-index-cmd.sh < 266711-266721.lst 
 
 # This is equivalent to:
-#  while read f; do qsub -d . run-index-cmd.sh -v TARGET=$f,METHOD=dirax; done < 266711-266721.lst
+#  while read f; do qsub -v TARGET=$f,METHOD=dirax run-index-cmd.sh; done < 266711-266721.lst
 ```
 
 This creates multiple stream files. Concatenate them (this is not necessary for `partialator`).
