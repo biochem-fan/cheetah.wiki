@@ -25,9 +25,13 @@ You can check the status of jobs by
 To submit a job, you use the "qsub" command. Typical usages are:
 
     qsub job.sh                   # submit a job that uses one core
-    qsub job.sh -l nodes=1:ppn=14 # submit a job that occupies 14 cores in a node
-    qsub job.sh -d path           # set the current directory to be "path"
+    qsub -l nodes=1:ppn=14 job.sh # submit a job that occupies 14 cores in a node
     qsub -I -l nodes=1:ppn=14     # start an interactive shell occupying half a node (14 cores)
+
+Note that the script file name must come after arguments to `qsub`.
+
+Unfortunately, the `-d` option to specify the working directory is no longer available.
+`$PBS_O_WORKDIR` points to the path where `qsub` was executed.
 
 ## Queues
 
