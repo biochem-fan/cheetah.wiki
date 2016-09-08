@@ -55,16 +55,16 @@ Run `qsub` on fep to submit an interactive job. The worker node has 28 cores and
 you can use only 14 cores at most from an interactive shell.
 
 ```bash
-qsub -I -v DISPLAY -l nodes=1:ppn=14
+qsub -I -X -l nodes=1:ppn=14
 ```
 
-The `-v DISPLAY` option enables you to use GUI applications (like `cell_explorer`).
+The `-X` option enables you to use GUI applications (like `cell_explorer`).
 
 You cannot submit a job by `qsub` from an interactive job. To run `qsub`, you have
 to go back to fep (or hpc01-smp03 on site), or ssh to fep:
 
 ```bash
-ssh fep qsub -d `pwd` job.sh # ... other options
+ssh fep qsub job.sh # ... other options
 ```
 
 You can also use hcp01-smp03 on site. See [[SACLA HPC system]] for details.
@@ -122,7 +122,7 @@ Submit indexing jobs. Make index-dirax-clen.sh as follows,
 #PBS -q serial
 
 if [ -n "$PBS_O_WORKDIR" -a "$PBS_ENVIRONMENT" != "PBS_INTERACTIVE" ]; then
- cd $PBS_O_WORKDIR
+        cd $PBS_O_WORKDIR
 fi
 
 source ~sacla_sfx_app/setup.sh
@@ -271,7 +271,7 @@ We use the following job script called `index-dirax-zaef.sh`.
 #PBS -q serial
 
 if [ -n "$PBS_O_WORKDIR" -a "$PBS_ENVIRONMENT" != "PBS_INTERACTIVE" ]; then
- cd $PBS_O_WORKDIR
+        cd $PBS_O_WORKDIR
 fi
 
 source ~sacla_sfx_app/setup.sh
@@ -354,7 +354,7 @@ Make a job submission script named `run-index-cmd.sh`:
 #PBS -q serial
 
 if [ -n "$PBS_O_WORKDIR" -a "$PBS_ENVIRONMENT" != "PBS_INTERACTIVE" ]; then
- cd $PBS_O_WORKDIR
+        cd $PBS_O_WORKDIR
 fi
 
 source ~sacla_sfx_app/setup.sh
