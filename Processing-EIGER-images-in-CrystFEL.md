@@ -1,3 +1,5 @@
+# Processing EIGER images in CrystFEL
+
 This has nothing to do with SACLA but may be useful for serial crystallography at synchrotrons.
 
 ## Make a pixel mask
