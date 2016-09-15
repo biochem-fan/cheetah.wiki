@@ -1,3 +1,4 @@
+# Optimizing the result
 ## Optimization of detector metrology
 
 The MPCCD consists of eight sensor modules, each having 512 x 1024 pixels. The physical 
