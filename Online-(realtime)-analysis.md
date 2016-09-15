@@ -1,3 +1,5 @@
+# Online (realtime) analysis
+
 So far, we discussed the offline analysis. Images become available for the analysis
 only after the run has completed. This imposes latency of more than 3 minutes
 (5150 images in a run at 30 Hz + processing time). For beam alignment and saturation
