@@ -1,3 +1,4 @@
+# Running CrystFEL
 ## Introduction
 
 Now that hit images have been written out in the HDF5 format by Cheetah,
