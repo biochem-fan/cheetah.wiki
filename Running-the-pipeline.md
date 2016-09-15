@@ -1,3 +1,5 @@
+# Running the pipeline
+
 ## Introduction
 
 Here you will process a lysozyme dataset collected at 7 keV. This is a part of datasets 
