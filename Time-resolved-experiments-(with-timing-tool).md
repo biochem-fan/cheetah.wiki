@@ -1,4 +1,5 @@
-# Introduction
+# Time resolved experiments (with timing tool)
+## Introduction
 
 When the delay between the excitation laser and the XFEL pulse is in the femtosecond or
 picosecond region, the timing jitter becomes significant. In this case, you have to
@@ -9,7 +10,7 @@ but you might want to bin images further. The actual method to get t0 (absolute 
 relative jitter by the timing monitor depends on your experiment and is not discussed here. We assume
 that you know which bin each image (tag) should go to.
 
-# Using partialator
+## Using partialator
 
 With `partialator`, you can specify
 [custom data splitting](http://www.desy.de/~twhite/crystfel/manual-partialator.html#csplit)
@@ -33,7 +34,7 @@ partialator --custom-split=bins.lst -i 266711-266721-dirax.stream -o 266711-2667
 ```
 This will create `.hkl` files for each bin and for each iteration, which can be converted to MTZ files by `create-mtz` script. Of course you might want to play with options like `--model=scsphere` (partiality correction, but unstable), `--push-res=1.0`, etc.
 
-# Using process_hkl
+## Using process_hkl
 
 If you use `process_hkl`, you have to make separate stream files for each
 bin by running `indexamajig` several times with different input lists.
