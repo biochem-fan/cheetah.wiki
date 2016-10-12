@@ -64,3 +64,7 @@ dials.index datablock.json strong.pickle space_group=P43212  unit_cell=79.4,79.4
 ```
 
 We put `scan_range=1,2` to index only the first image in the container. I don't know why we sometime need to increase `ewald_proximal_volume_max`.
+
+## Batch processing
+
+**TODO**: Write!
