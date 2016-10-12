@@ -28,11 +28,11 @@ You can also use the circle fitting feature in iMOSFLM to find the beam center. 
 DIALS respects the pixel mask in the master h5. If you want to add more masks (i.e. beam stop, rings, etc), you can use `dials.generate_mask`.
 
 ```sh
-dials.generate_mask datablock.json resolution_range=2.85,2.91 resolution_range=2.45,2.5\
+dials.generate_mask datablock.json resolution_range=2.85,2.91 resolution_range=2.45,2.5 \
    untrusted.rectangle=448,462,255,516
 ```
 
-This creates `mask.pickle`. Report `dials.import` with `mask=mask.pickle`.
+This creates `mask.pickle`. Repeat `dials.import` with `mask=mask.pickle`.
 
 ```sh
 dials.import stills_master.h5 geometry.beam.wavelength=1.00 \
@@ -40,7 +40,7 @@ dials.import stills_master.h5 geometry.beam.wavelength=1.00 \
    mask=mask.pickle
 ```
 
-TODO: Make sure that the internal mask is also applied.
+**TODO**: Make sure that the internal mask is also applied.
 
 ## Spot finding
 
