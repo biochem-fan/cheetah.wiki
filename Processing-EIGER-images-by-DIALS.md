@@ -45,8 +45,9 @@ dials.import stills_master.h5 geometry.beam.wavelength=1.00 \
 ## Spot finding
 
 ```sh
-dials.find_spots datablock.json
+dials.find_spots datablock.json mask=mask.pickle
 ```
+(I don't know why the mask specified in datablock.json is ignored; probably a bug)
 
 Check spot finding results:
 
