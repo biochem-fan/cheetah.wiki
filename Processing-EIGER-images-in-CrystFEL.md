@@ -41,6 +41,8 @@ Run this script on `master.h5` to create a mask h5 file.
 python make_mask.py col1_master.h5 mask.h5
 ```
 
+If you need more complicated mask (e.g. rings), `dials.generate_mask` is usedful.
+
 ## CrystFEL geometry file
 
 Save the following as `eiger.geom`. Don't forget to replace
@@ -68,6 +70,10 @@ max_adu         = 245900 ; /entry/instrument/detector/detectorSpecific/countrate
 0/dim0 = %
 0/dim1 = ss
 0/dim2 = fs
+
+; used by geoptimiser
+rigid_group_0 = 0
+rigid_group_collection_0 = 0
 
 0/mask = /pixel_mask
 0/mask_file = mask.h5
@@ -119,6 +125,10 @@ max_adu         = {max_adu:.1f} ; /entry/instrument/detector/detectorSpecific/co
 0/dim0 = %
 0/dim1 = ss
 0/dim2 = fs
+
+; used by geoptimiser
+rigid_group_0 = 0
+rigid_group_collection_0 = 0
 
 0/mask = /pixel_mask
 0/mask_file = mask.h5
