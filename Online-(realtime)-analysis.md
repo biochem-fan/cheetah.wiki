@@ -24,7 +24,7 @@ Note that /xdaq is writable only from the online analysis server.
 ```bash
 cd /xdaq/work/bl3user/
 mkdir yourname
-cp /xdaq/work/bl3user/cheetah.template yourname/beamtime-2016A
+cp -r /xdaq/work/bl3user/cheetah.template yourname/beamtime-2016A
 cd yourname/beamtime-2016A
 ```
 
