@@ -10,13 +10,20 @@ Save the following script as `make_mask.py`.
 import h5py
 import sys
 
-if len(sys.argv) != 3:
-    print "Usage: %s master.h5 mask.h5" % sys.argv
+if len(sys.argv) != 3 and len(sys.argv) != 4:
+    print "Usage: %s master.h5 mask.h5 [dials_mask.pickle]" % sys.argv
     sys.exit(-1)
 
 f = h5py.File(sys.argv[1], "r")
 mask = f["/entry/instrument/detector/detectorSpecific/pixel_mask"].value
 f.close()
+
+if (len(sys.argv) == 4):
+    import numpy as np
+    import cPickle as pickle
+
+    m = pickle.load(open(sys.argv[3]))[0].as_numpy_array()
+    mask[m == False] = 1
 
 # Add more masks (horizontal lines in the middle of ASICs)
 # these coordinates are for EIGER 16M
@@ -41,7 +48,13 @@ Run this script on `master.h5` to create a mask h5 file.
 python make_mask.py col1_master.h5 mask.h5
 ```
 
-If you need more complicated mask (e.g. rings), `dials.generate_mask` is usedful.
+If you need more complicated mask (e.g. rings), `dials.generate_mask` is useful.
+See [[Processing EIGER images by DIALS]] to learn how to use it. You can convert its output to
+the HDF5 format by
+
+```
+python make_mask.py col1_master.h5 mask.h5 mask.pickle
+```
 
 ## CrystFEL geometry file
 
