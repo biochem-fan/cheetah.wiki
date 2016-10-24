@@ -45,7 +45,7 @@ We will proceed as follows:
 If you do not have a SACLA HPC account, you can download Cheetah outputs 
 from [CXIDB #33](http://www.cxidb.org/id-33.html). Download several images
 from the `Raw Files` page and extract the corresponding geometry file in the
-`Metadata` archive.
+`Metadata` archive. Here we will use runs 266711 to 266721.
 
 ## Preparing for processing
 
