@@ -40,14 +40,14 @@ dials.import stills_master.h5 geometry.beam.wavelength=1.00 \
    mask=mask.pickle
 ```
 
-**TODO**: Make sure that the internal mask is also applied.
+This mask does not inherit the pixel mask in the master H5, but does apply the trusted range mask by default (`use_trusted_range=True`). The mask in the master h5 is merged during the processing (see https://github.com/dials/dials/issues/236).
 
 ## Spot finding
 
 ```sh
 dials.find_spots datablock.json mask=mask.pickle
 ```
-(I don't know why the mask specified in datablock.json is ignored; probably a bug)
+You have to specify the mask again even if it is specified in datablock.json. **This is a bug.** For the fix, see https://github.com/dials/dials/issues/236.
 
 Check spot finding results:
 
@@ -60,11 +60,15 @@ When the result is not satisfactory, we typically tweak `gain`, `min_spot_size` 
 
 ```sh
 dials.index datablock.json strong.pickle space_group=P43212  unit_cell=79.4,79.4,37.8 \
- d_min_start=2.5 indexing.method=real_space_grid_search ewald_proximal_volume_max=0.05 \
+ d_min_start=2.0 indexing.method=real_space_grid_search ewald_proximal_volume_max=0.05 \
  scan_range=1,2
 ```
 
 We put `scan_range=1,2` to index only the first image in the container. I don't know why we sometime need to increase `ewald_proximal_volume_max`.
+
+Sometimes real_space_grid_search rejects too many spots (far fewer spots in refinement than observed); in such cases, try setting both `index_assignment.method=local` and `optimise_initial_basis_vectors=True`. It is also worth trying `indexing.method=fft1d`.
+
+When you index rotation datasets, the refinement is repeated with higher and higher resolution limits, starting from `d_min_start`. In contrast, the still indexer does not repeat the refinement. Thus, you should specify a reasonably high resolution in the parameter. It also limits the spots real_space_grid_search examines.
 
 ## Batch processing
 
