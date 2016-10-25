@@ -1,6 +1,6 @@
 # Processing MPCCD Images by DIALS
 
-**MPCCD supports in DIALS is under development.** This documents is for developers and experts!
+**MPCCD support in DIALS is under development.** This documents is for developers and experts!
 
 Here, we will process a lysozyme dataset we processed with CrystFEL in earlier sections (CXIDB #33, runs 266711-266721).
 
@@ -259,3 +259,25 @@ Let's update `index.phil` to use `metrology2/refine2_filtered_experiments_level1
 ```sh
 for i in {11..21}; do for j in {0..2}; do qsub -v TARGET=2667$i-$j run-dials.sh ; done; done
 ```
+
+It indexed 12102 images out of 21039 images as confirmed by:
+
+```
+$ find 2* -name "*datablock*"|wc -l
+21039
+$ find 2* -name "int-*"|wc -l
+12102
+```
+
+## Merging with cxi.index
+
+**TODO:**
+
+## Merging with PRIME
+
+Currently PRIME cannot handle multipanel detectors very well. Things that are affected are:
+
+* Positional restraints (Rxy term) used for unit-cell refinement
+* anisotropic mosaicity and beam divergence
+
+**TODO:**
