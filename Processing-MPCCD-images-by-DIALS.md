@@ -31,11 +31,11 @@ Inspect spot finding results in `dials.image_viewer`. Detected spot centroids ar
 dials.image_viewer datablock.json strong.pickle
 ```
 
-If the result is unsatisfactory, tweak `min_spot_size` (try 1, 2, 3) and `global_threshold`. The `gain` is 10, because the Cheetah pipeline normalizes 1 photon to be 10 counts in the output. This is automatically set by the `dxtbx` format class. Also check the resolution of the beam stop shadow.
+If the result is unsatisfactory, tweak `min_spot_size` (try 1, 2, 3) and `global_threshold`. The `gain` is 10, because the Cheetah pipeline normalizes 1 photon to be 10 counts in the output. You do not have to specify this in a command line argument, because it is automatically set by the `dxtbx` format class. Also check the resolution of the beam stop shadow.
 
-The `dxtbx` class assumes the images came from MPCCD in the EH4 and the detector distance was 50.0 mm. If not, you can override the initial geometry by `MPCCD_DISTANCE` and `MPCCD_GEOMETRY` environmental variables. **TODO: Write this**
+The `dxtbx` class assumes that the images came from MPCCD in the experimental hutch 4 (BL3 EH4) and the detector distance was 50.0 mm. If not, you can override the initial geometry by `MPCCD_DISTANCE` and `MPCCD_GEOMETRY` environmental variables. **TODO: Write this**
 
-## Batch processing
+## 1st integration
 
 Prepare `index.phil` as follows:
 
@@ -154,13 +154,13 @@ for i in {11..13}; do for j in {0..2}; do qsub -v TARGET=2667$i-$j run-dials.sh 
 
 Note that this creates folders for each HDF5 file. Otherwise, we would have tens of thousands of files in a folder and suffer from huge file system overload!
 
-## Joint refinement
+## Joint refinement (1st round)
 
 As
 ```sh
 find -name "int-*.pickle" | wc -l
 ```
-shows, we could index only 970 images. This is because of the inaccurate initial metrology. We use `cspad.cbf_metrology` to optimise the geometry.
+shows, we could index only 1492 images out of 9470 images. This is because of the inaccurate initial metrology. We use `cspad.cbf_metrology` to optimise the geometry.
 
 First, make `metrology1` folder and create `metrology.phil`:
 
@@ -199,20 +199,22 @@ It first refines the whole detector, then each sensor panel individually. After 
 The result was:
 ```
 Detector 1 RMSDs by panel:
-----------------------------------------------------
-| Panel | Nref | RMSD_X  | RMSD_Y  | RMSD_DeltaPsi |
-| id    |      | (px)    | (px)    | (deg)         |
-----------------------------------------------------
-| 0     | 1918 | 1.1954  | 0.78646 | 0.037455      |
-| 1     | 6512 | 0.6213  | 0.88372 | 0.06321       |
-| 2     | 6805 | 0.67089 | 0.83678 | 0.065609      |
-| 3     | 1917 | 1.3414  | 0.73303 | 0.041269      |
-| 4     | 1578 | 1.285   | 0.72721 | 0.039061      |
-| 5     | 6410 | 0.65412 | 0.82856 | 0.059789      |
-| 6     | 6631 | 0.64784 | 0.8993  | 0.069533      |
-| 7     | 2339 | 1.3062  | 0.82516 | 0.040985      |
-----------------------------------------------------
+-----------------------------------------------------
+| Panel | Nref  | RMSD_X  | RMSD_Y  | RMSD_DeltaPsi |
+| id    |       | (px)    | (px)    | (deg)         |
+-----------------------------------------------------
+| 0     | 4119  | 1.0008  | 0.71287 | 0.054675      |
+| 1     | 11411 | 0.54262 | 0.78264 | 0.078083      |
+| 2     | 12583 | 0.55396 | 0.67085 | 0.080037      |
+| 3     | 3991  | 0.97751 | 0.54345 | 0.052606      |
+| 4     | 3040  | 1.0272  | 0.70569 | 0.051457      |
+| 5     | 10849 | 0.57721 | 0.70723 | 0.0799        |
+| 6     | 12502 | 0.51857 | 0.74374 | 0.079987      |
+| 7     | 5419  | 0.9971  | 0.68209 | 0.056625      |
+-----------------------------------------------------
 ```
+
+## 2nd integration
 
 We link `metrology1/refine1_filtered_experiments_level1.json` to the top directory and add the following line to `index.phil` to use the refined geometry instead of the hard-coded initial geometry.
 
@@ -220,6 +222,14 @@ We link `metrology1/refine1_filtered_experiments_level1.json` to the top directo
 input.reference_geometry = ../refine1_filtered_experiments_level1.json
 ```
 
-We run `dials.stills_process` again. We got 1456 indexed images, which are 50 % more than the first trial.
+Delete integration results from the initial trial or move it to `metrology1` before running `dials.stills_process` again. We got 5636 indexed images out of 9470 images. This is a wonderful improvement!
 
-**To be continued...**
+## Joint refinement (2nd round)
+
+Now that we have many indexed images, we can take "half set" approach to examine the precision of the refinement.
+
+```
+cspad.cbf_metrology ../2* ../metrology.phil tag=refine2 split_dataset=True n_subset=5600 | tee refine.log
+```
+
+**TODO:** Write more...
