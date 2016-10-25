@@ -162,7 +162,7 @@ find -name "int-*.pickle" | wc -l
 ```
 shows, we could index only 1492 images out of 9470 images. This is because of the inaccurate initial metrology. We use `cspad.cbf_metrology` to optimise the geometry.
 
-First, make `metrology1` folder and create `metrology.phil`:
+First, make `metrology1` directory and move integration folders to there. Then create `metrology.phil`:
 
 ```
 refinement {
@@ -191,7 +191,7 @@ refinement {
 
 And run the refinement.
 ```sh
-cspad.cbf_metrology ../2* ../metrology.phil tag=refine1 | tee refine1.log
+cspad.cbf_metrology 2* metrology.phil tag=refine1 | tee refine1.log
 ```
 
 It first refines the whole detector, then each sensor panel individually. After that, it tries to refine further levels and crashes. This is because CSPAD has one more level than MPCCD. We do not care.
@@ -221,15 +221,41 @@ We link `metrology1/refine1_filtered_experiments_level1.json` to the top directo
 ```
 input.reference_geometry = ../refine1_filtered_experiments_level1.json
 ```
-
-Delete integration results from the initial trial or move it to `metrology1` before running `dials.stills_process` again. We got 5636 indexed images out of 9470 images. This is a wonderful improvement!
+Submit `run-dials.sh` again. We got 5636 indexed images out of 9470 images. This is a wonderful improvement!
 
 ## Joint refinement (2nd round)
 
-Now that we have many indexed images, we can take "half set" approach to examine the precision of the refinement.
+We repeat the refinement in the `metrology2` directory.
 
 ```
-cspad.cbf_metrology ../2* ../metrology.phil tag=refine2 split_dataset=True n_subset=5600 | tee refine.log
+cspad.cbf_metrology 2* metrology.phil tag=refine2 | tee refine.log
 ```
 
-**TODO:** Write more...
+With more images, it will take longer (30 ~ 40 min). If you are impatient, you might want to add `n_subset=3000` to work on randomly chosen 3000 images.
+
+The RMSDs are now:
+```
+Detector 1 RMSDs by panel:
+-----------------------------------------------------
+| Panel | Nref  | RMSD_X  | RMSD_Y  | RMSD_DeltaPsi |
+| id    |       | (px)    | (px)    | (deg)         |
+-----------------------------------------------------
+| 0     | 28098 | 0.77496 | 0.51935 | 0.04635       |
+| 1     | 46759 | 0.38311 | 0.5291  | 0.080804      |
+| 2     | 49719 | 0.43061 | 0.51712 | 0.081987      |
+| 3     | 26497 | 0.80517 | 0.48677 | 0.046835      |
+| 4     | 27313 | 0.82286 | 0.5261  | 0.045595      |
+| 5     | 49468 | 0.43528 | 0.55105 | 0.081936      |
+| 6     | 48705 | 0.39605 | 0.55419 | 0.08147       |
+| 7     | 29181 | 0.79938 | 0.54972 | 0.047313      |
+----------------------------------------------------
+```
+Note that the ratio of accepted spots in the outer panels (i.e. #0, 3, 4, 7) to those in the inner panels (i.e. #1, 2, 5, 6) are higher than before. This indicates that more high resolution spots were accepted because of better metrology.
+
+# Batch processing
+
+Let's update `index.phil` to use `metrology2/refine2_filtered_experiments_level1.json` and run `dials.stills_process` on all images.
+
+```sh
+for i in {11..21}; do for j in {0..2}; do qsub -v TARGET=2667$i-$j run-dials.sh ; done; done
+```
