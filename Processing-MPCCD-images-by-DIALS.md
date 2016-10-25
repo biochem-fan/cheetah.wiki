@@ -252,7 +252,7 @@ Detector 1 RMSDs by panel:
 ```
 Note that the ratio of accepted spots in the outer panels (i.e. #0, 3, 4, 7) to those in the inner panels (i.e. #1, 2, 5, 6) are higher than before. This indicates that more high resolution spots were accepted because of better metrology.
 
-# Batch processing
+## Batch processing
 
 Let's update `index.phil` to use `metrology2/refine2_filtered_experiments_level1.json` and run `dials.stills_process` on all images.
 
