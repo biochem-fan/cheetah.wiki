@@ -1,6 +1,6 @@
 # Processing MPCCD Images by DIALS
 
-**MPCCD support in DIALS is under development.** This documents is for developers and experts!
+**MPCCD support in DIALS is under development.** This document is for developers and experts!
 
 Here, we will process a lysozyme dataset we processed with CrystFEL in earlier sections (CXIDB #33, runs 266711-266721).
 
