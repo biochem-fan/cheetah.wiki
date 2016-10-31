@@ -8,13 +8,11 @@ First, read an excellent documentation "[Processing XFEL data with cctbx.xfel an
 
 ## Necessary patches
 
-We assume that you have built the latest version of DIALS and CCTBX from the respository. In addition, the following patches must be applied. I am waiting for these patches to be reviewed and merged.
+We assume that you have built the latest version of DIALS and CCTBX from the respository. In addition, the following patch must be applied. I am waiting for the patch to be reviewed and merged.
 
-* https://github.com/dials/dials/issues/240
 * https://github.com/dials/dials/issues/236
-* https://github.com/dials/dials/issues/227
-* https://github.com/dials/dials/issues/226
-* https://gist.github.com/biochem-fan/fec354238323ea539ce1 (replace the file in modules/cctbx_project/dxtbx/format/)
+
+(other patches have been merged)
 
 ## Parameter optimizations
 
