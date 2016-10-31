@@ -6,13 +6,7 @@ Here, we will process a lysozyme dataset we processed with CrystFEL in earlier s
 
 First, read an excellent documentation "[Processing XFEL data with cctbx.xfel and DIALS](https://www.phenix-online.org/newsletter/CCN_2016_07.pdf#page=18)" in Computational Crystallography Newsletter 2016, July. 
 
-## Necessary patches
-
-We assume that you have built the latest version of DIALS and CCTBX from the respository. In addition, the following patch must be applied. I am waiting for the patch to be reviewed and merged.
-
-* https://github.com/dials/dials/issues/236
-
-(other patches have been merged)
+We assume that you have built the latest version of DIALS and CCTBX from the respository. 
 
 ## Parameter optimizations
 
