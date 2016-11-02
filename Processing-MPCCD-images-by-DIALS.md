@@ -29,7 +29,7 @@ The `dxtbx` class assumes that the images came from MPCCD in the experimental hu
 
 ## Importing CrystFEL geometry (optional)
 
-If you already have an [optimized geometry](Optimizing-the-result) from CrystFEL, you can convert it to a DIALS geometry JSON file.
+If you have an [optimized geometry](Optimizing-the-result) from CrystFEL, you can convert it to a DIALS geometry JSON file.
 
 ```sh
 dials.python `libtbx.show_dist_paths xfel`/sacla/mpccd_geom2json.py sacla-15jan-505-opt.geom distance=50.5
