@@ -75,28 +75,27 @@ If you see `RMSD_Z` in the output, your images are not treated as stills, but as
 
 When you are happy with parameters, create `index.phil` for `dials.stills_process`.
 
-```javascript
+```perl
 # set to the number of cores in your computer
 mp.nproc = 14
 
 # get more info
 verbosity = 3
 
-# we use `datablock.json` created above to avoid repetition.
-input.reference_geometry = datablock.json
+geometry {
+    detector {
+        panel {
+            origin=-33.73,-39.96,-78 
+            fast_axis=1,0,0 
+            slow_axis=0,1,0
+        }
+    }
+    beam.wavelength=1.00
+}
 
-# otherwise, you can specify the geometry as follows.
-# in this case, don't forget to specify mask.pickle in the spotfinder and integration section.
-# geometry {
-#         detector {
-#                 panel {
-#                         origin=-33.73,-39.96,-78 
-#                         fast_axis=1,0,0 
-#                          slow_axis=0,1,0
-#                 }
-#         }
-#         beam.wavelength=1.00
-# }
+# we can specify `datablock.json` created above to avoid repetition.
+# HOWEVER, you still have to specify wavelength and masks as these are not read from the file.
+# input.reference_geometry = datablock.json
 
 indexing {
     # force stills mode
@@ -125,8 +124,8 @@ indexing {
 spotfinder {
     filter.min_spot_size = 2
 
-    # you can specify the mask as follows. You have to specify it in the integration section as well!
-    # lookup.mask = mask.pickle
+    # don't forget to specify it in the "integration" section as well!
+    lookup.mask = mask.pickle
 
 }
 
@@ -156,6 +155,8 @@ refinement {
 }
 
 integration {
+    lookup.mask = mask.pickle
+
     integrator = stills
     profile.fitting = False
     background {
