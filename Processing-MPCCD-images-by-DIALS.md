@@ -25,14 +25,25 @@ dials.image_viewer datablock.json strong.pickle
 
 If the result is unsatisfactory, tweak `min_spot_size` (try 1, 2, 3) and `global_threshold`. The `gain` is 10, because the Cheetah pipeline normalizes 1 photon to be 10 counts in the output. You do not have to specify this in a command line argument, because it is automatically set by the `dxtbx` format class. Also check the resolution of the beam stop shadow.
 
-The `dxtbx` class assumes that the images came from MPCCD in the experimental hutch 4 (BL3 EH4) and the detector distance was 50.0 mm. If not, you can override the initial geometry by `MPCCD_DISTANCE` and `MPCCD_GEOMETRY` environmental variables. **TODO: Write this**
+The `dxtbx` class assumes that the images came from MPCCD in the experimental hutch 4 (BL3 EH4) and the detector distance was 50.0 mm. If not, you can override the initial geometry by `MPCCD_DISTANCE` and `MPCCD_GEOMETRY` environmental variables.
+
+## Importing CrystFEL geometry (optional)
+
+If you already have an [optimized geometry](Optimizing-the-result) from CrystFEL, you can convert it to a DIALS geometry JSON file.
+
+```sh
+dials.python `libtbx.show_dist_paths xfel`/sacla/mpccd_geom2json.py sacla-15jan-505-opt.geom distance=50.5
+```
+
+This generates `geometry.json`, which can be specified in the `input.reference_geometry` line of the input PHIL file (see below).
 
 ## 1st integration
 
 Prepare `index.phil` as follows:
 
 ```sh
-# input.reference_geometry = ../refined_geometry.json
+# uncomment below if you have converted the CrystFEL geometry file
+# input.reference_geometry = geometry.json
 
 # you can use 14 cores in the serial queue
 mp.nproc = 14
