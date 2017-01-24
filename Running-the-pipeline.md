@@ -6,7 +6,7 @@ Here you will process a lysozyme dataset collected at 7 keV. This is a part of d
 used for the S-SAD phasing reported in 
 [Nakane et al, Acta Cryst. D, 2015](http://scripts.iucr.org/cgi-bin/paper?s139900471501857x).
 Feel free to play with it.
-Full datasets (processed by Cheetah) are available at [CXIDB #33](http://www.cxidb.org/id-33.html).
+Full datasets (processed by Cheetah) are available at [CXIDB #33](http://cxidb.org/id-33.html).
 
 If you are not familiar with CrystFEL, we recommend that you go
 through the [CrystFEL tutorial](http://www.desy.de/~twhite/crystfel/tutorial.html).
