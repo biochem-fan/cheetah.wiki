@@ -272,15 +272,15 @@ $ find 2* -name "int-*"|wc -l
 12102
 ```
 
-## Merging with cxi.index
+## Merging with cxi.merge
 
 **TODO:**
 
 ## Merging with PRIME
 
-Currently PRIME cannot handle multipanel detectors very well. Things that are affected are:
+Currently (as of Oct 2016) PRIME cannot handle multipanel detectors very well. Things that are affected are:
 
 * Positional restraints (Rxy term) used for unit-cell refinement
 * anisotropic mosaicity and beam divergence
 
-**TODO:**
+This problem has been reported to the developers.
