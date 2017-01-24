@@ -4,7 +4,6 @@ This wiki provides useful information for serial femtosecond crystallography (SF
 Please note that this is an **unofficial** documentation; the author is a power user of SACLA but _not_
 a member of the facility.
 
-Due to the HPC upgrade at the end of August 2016, there might be some glitches. 
 In case of trouble, please contact me by mail or through the "Issues" page.
 
 ## References
@@ -28,5 +27,5 @@ First of all, we recommend **all** users to read the following documentations.
    * [[Time resolved experiments (without timing tool)]]
    * [[Time resolved experiments (with timing tool)]]
    * [[Processing MPCCD images by DIALS]]
-   * [[Processing EIGER images in CrystFEL]]
-   * [[Processing EIGER images by DIALS]]
+   * [[Processing EIGER images in CrystFEL]] (serial crystallography at synchrotrons)
+   * [[Processing EIGER images by DIALS]] (serial crystallography at synchrotrons)
