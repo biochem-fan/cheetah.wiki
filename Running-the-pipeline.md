@@ -98,6 +98,9 @@ cp /home/sacla_sfx_app/packages/tools/sacla-photon.ini .
 cheetah-dispatcher
 ```
 
+If you have a priority queue allocated for your beamtime, you can specify it as `--queue=occupancy`, where
+`occupancy` is the name of the queue.
+
 ## Submit jobs
 
 Make sure "ST4" is selected; if you are working at the experimental hutch 2 (EH2),
