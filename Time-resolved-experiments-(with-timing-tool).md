@@ -51,8 +51,8 @@ run266714-1.h5 tag-127921968//
 
 200fs.lst:
 ```
-run266714-1.h5 tag-127921960// 200FS
-run266714-1.h5 tag-127921974// 200FS
+run266714-1.h5 tag-127921960//
+run266714-1.h5 tag-127921974//
 ...
 ```
 
@@ -62,6 +62,3 @@ indexamajig -i 100fs.lst -o 100fs.stream ...
 indexamajig -i 200fs.lst -o 200fs.stream ... 
 ```
 Stream files can be processed by `process_hkl` as usual.
-
-By the way, these runs are NOT from a real time-resolved study. Do not get surprised to see
-no peaks in a difference map!
