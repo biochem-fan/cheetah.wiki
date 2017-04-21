@@ -1,7 +1,8 @@
 # SACLA HPC System
 
 This page describes HPC system at SACLA. The author is not a member of the facility.
-Information here can be outdated (please let me know!).
+Information here can be outdated (please let me know!). For official documentations,
+see http://xhpcfep.hpc.spring8.or.jp/ (unavailable from the internet; use VPN).
 
 NOTE: SACLA HPC system was upgraded in 2016 summer. The job system and the numbers of nodes 
 and cores have been changed.
@@ -12,7 +13,7 @@ The computing system is managed by PBS (TORQUE/Maui before upgrade). Although so
 resemble those of SGE (UGE) and LSF (used at LCLS), the syntax may be different.
 Study the online manual (man qsub) for details.
 
-You can submit and check status of jobs from fep, smp or hpc01-smp03.
+You can submit and check status of jobs from `fep`, xhpcsmp-bl2 and xhpcsmp-bl3.
 
 ## Checking the status
 
@@ -28,7 +29,8 @@ To submit a job, you use the "qsub" command. Typical usages are:
 
     qsub job.sh                   # submit a job that uses one core
     qsub -l nodes=1:ppn=14 job.sh # submit a job that occupies 14 cores in a node
-    qsub -I -l nodes=1:ppn=14     # start an interactive shell occupying half a node (14 cores)
+    qsub -I -X -l nodes=1:ppn=14  # start an interactive shell occupying half a node (14 cores)
+                                  # and enable X window
 
 Note that the script file name must come after arguments to `qsub`.
 
@@ -53,7 +55,8 @@ ask IT staff to manually restart the node.
 If you need more memory, you can use the `smp` queue (-q smp). This queue
 has only one node but you can use up to 44 cores and 512 GB of RAM.
 
-During your beamtime, you can also use hpc01-smp03.hpc.spring8.or.jp.
+During your beamtime, you can also use xhpcsmp-blN.hpc.spring8.or.jp
+(N is 2 or 3, depending on the beamline).
 It has 32 cores and 512 GB of RAM. This node is not managed by the
 job system. Just ssh to it. This machine is not available from VPN.
 
@@ -61,7 +64,7 @@ job system. Just ssh to it. This machine is not available from VPN.
 
 There are also parallel queues called `psmall` and `plarge`.
 They differ in the number of maximum nodes you can get. Some of them
-can be disabled when nodes are allocated to the priority queue (see below).
+might be disabled when nodes are allocated to the priority queue (see below).
 
     qsub -q psmall -l nodes=10:ppn=28 job.sh
 
