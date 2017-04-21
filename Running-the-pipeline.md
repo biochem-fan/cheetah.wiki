@@ -53,12 +53,12 @@ reliable estimate of the dark current.
 
 ## Start the pipeline
 
-First, establish a VPN connection to SACLA. Then log in to the fep node (front end processor).
-If you are on site, you can use hpc01-smp3, which is more powerful.
+First, establish a VPN connection to SACLA. Then log in to the `fep` node (front end processor).
+If you are on site, you can use `xhpcsmp-bl3` (or xhpcsmp-bl2 for beamline BL2), which is more powerful.
 
 ```bash
 ssh -Y yourname@fep # VPN
-ssh -Y yourname@hpc01-smp03.hpc.spring8.or.jp # on site
+ssh -Y yourname@xhpcsmp-bl3.hpc.spring8.or.jp # on site
 ````
 
 Next, create and go to your work directory.
@@ -102,9 +102,6 @@ If you have a priority queue allocated for your beamtime, you can specify it as 
 `occupancy` is the name of the queue.
 
 ## Submit jobs
-
-Make sure "ST4" is selected; if you are working at the experimental hutch 2 (EH2),
-choose "ST2".
 
 Type "266711-266721" to the "Run ID" text box and click the "Submit" button.
 During your beamtime, you have to specify your own run number, of course.
