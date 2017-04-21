@@ -23,7 +23,7 @@ The signal name for the photo-diode is available from the laser operator.
 If you have more than one sensor, you can specify in the `--pd2_name` and `--pd3_name` arguments.
 
 ```
-cheetah-dispatcher  --pd1_name=xfel_bl_3_st_4_pd_laser_fitting_peak/voltage
+cheetah-dispatcher --pd1_name=xfel_bl_3_st_4_pd_laser_fitting_peak/voltage
 ```
 
 ![Screen shot of Cheetah dispatcher](images/Cheetah-dispatcher-PD.png)
