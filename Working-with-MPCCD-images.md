@@ -1,0 +1,34 @@
+# Working with MPCCD Images
+
+We use the MPCCD Octal detector for SFX experiments. It consists of eight sensor panels (or modules).
+![Screen shot of hdfsee](images/HDFsee.jpg)
+
+## Saturation
+
+**TODO**
+
+## Detector versions
+
+Since April 2017, the `compact MPCCD` is in operation. This fixes a bug in older MPCCDs that led to the loss of
+intensities when saturation occurred. In the compact MPCCD, the total intensities are preserved when spilt
+pixels were summed together. However, it has X-ray shields (16 px wide) over amplifiers located at the edges,
+so the effective pixel area is slightly smaller than older MPCCDs.
+
+If you use higher energy (>= 10 keV), you might want to request the `phase 3` MPCCD.
+Its sensor thickness is 300 nm, five times thicker than other MPCCDs.
+This provides higher DQE at higher photon energies.
+The edge pixels (5 px) around phase 3 MPCCD are unreliable and should be masked.
+
+The pipeline automatically defines appropriate masks in the CrystFEL geometry file it generates.
+
+## Tilt and Twist
+
+When beam line engineers deploy the detector to the DAPHNIS platform, they do their best to place the
+detector perpendicular to the beam. However, some errors are unavoidable. 
+
+Unfortunately, `geoptimiser` cannot refine tilt and twist, although the latest (2017 Apr) development
+version of CrystFEL allows the z component in the detector fast and slow axis. In principle, we can
+refine tilt and twist in DIALS and convert the geometry JSON file to the CrystFEL format.
+We have not tested this yet.
+
+In practice, tilt and twist are _absorbed_ into other refined parameters during `geoptimiser`.
