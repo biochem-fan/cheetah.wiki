@@ -48,7 +48,7 @@ sh run-cheetah.sh
 # Starting the monitor
 
 Open another terminal window in the beam line computer and
-connect to `xhpcsmp-bl3` (or bl2 according to your beamline).
+connect to `xhpcsmp-bl3` (or bl2 depending on your beam line).
 
 ```bash
 ssh -Y yourname@xhpcsmp-bl3.hpc.spring8.or.jp
