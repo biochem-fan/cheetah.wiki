@@ -281,6 +281,6 @@ $ find 2* -name "int-*"|wc -l
 Currently (as of Oct 2016) PRIME cannot handle multipanel detectors very well. Things that are affected are:
 
 * Positional restraints (Rxy term) used for unit-cell refinement
-* anisotropic mosaicity and beam divergence
+* Anisotropic mosaicity and beam divergence
 
-This problem has been reported to the developers.
+These problems have been reported to the developers.
