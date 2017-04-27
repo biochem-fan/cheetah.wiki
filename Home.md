@@ -20,9 +20,9 @@ First of all, we recommend **all** users to read the following documentations.
    * [[Running CrystFEL]]
    * [[Optimizing the result]]
    * [[SACLA HPC system]]
+   * [[Online (realtime) analysis]]
 
 * Advanced topics
-   * [[Online (realtime) analysis]]
    * [[Experimental phasing]]
    * [[Time resolved experiments (without timing tool)]]
    * [[Time resolved experiments (with timing tool)]]
