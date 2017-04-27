@@ -47,7 +47,7 @@ sh run-cheetah.sh
 
 # Starting the monitor
 
-Open another terminal window in the beam line computer and  
+Open another terminal window in the beam line computer and
 connect to `xhpcsmp-bl3` (or bl2 according to your beamline).
 
 ```bash
