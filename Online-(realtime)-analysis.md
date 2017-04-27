@@ -10,22 +10,22 @@ the online pipeline.
 
 The online version of Cheetah must be executed on the online analysis
 server, which is a dedicated node similar to fast feedback (FFB) nodes at LCLS.
+Thus, **you must apply for disk space on the online analysis server BEFORE your beamtime**.
 
 First, connect to the online analysis server. This node is available from
 the beam line computers only (not from VPN).
 
 ```bash
-ssh bl3user@xu-bl3-anapc01 # no password needed
+ssh yourname@xu-bl3-anapc01
 ```
 
-Go to `/xdaq/work/bl3user/` and make a folder for your experiment by copying templates.
-Note that /xdaq is writable only from the online analysis server.
+Go to `/xnas/xufs06/yourname/` and make a folder for your experiment by copying a template.
+Note that /xnas is writable only from the online analysis server.
 
 ```bash
-cd /xdaq/work/bl3user/
-mkdir yourname
-cp -r /xdaq/work/bl3user/cheetah.template yourname/beamtime-2016A
-cd yourname/beamtime-2016A
+cd /xnas/xufs06/yourname/
+cp -r /xnas/xufs06/sacla_sfx_app/template beamtime-2016A
+cd beamtime-2016A
 ```
 
 Edit the following line in the `sacla-photon-online.ini` to match the photon energy (eV) for
@@ -48,16 +48,16 @@ sh run-cheetah.sh
 # Starting the monitor
 
 Open another terminal window in the beam line computer and  
-connect to hpc01-smp03.
+connect to `xhpcsmp-bl3` (or bl2 according to your beamline).
 
 ```bash
-ssh -Y yourname@hpc01-smp03.hpc.spring8.or.jp
+ssh -Y yourname@xhpcsmp-bl3.hpc.spring8.or.jp
 ```
 
 Go to the online analysis directory and launch `online-plotter`.
 
 ```bash
-cd /xdaq/work/bl3user/yourname/beamtime-2016A
+cd /xnas/xufs06/yourname/beamtime-2016A
 source ~sacla_sfx_app/setup.sh
 online-plotter &
 ```
