@@ -137,6 +137,10 @@ After selection, a right-click shows a menu. "Count sums" tells you the summary.
     Hits: 34250 (62.5% of accepted)
     Indexed: 18621  (54.4% of hits)
 
+One job usually takes 5 to 10 minutes to complete. If it took significantly longer,
+your runs might have been transferred to the tape archive. This (automatically and
+transparently) happens several weeks after data collection.
+
 ## Check the cell parameters
 
 "Check cell" in the right-click menu launches cell_explorer in the CrystFEL suite and show the
