@@ -11,7 +11,7 @@ We use the MPCCD Octal detector for SFX experiments. It consists of eight sensor
 
 Since April 2017, the `compact MPCCD` is in operation. This fixes a bug in older MPCCDs that led to the loss of
 intensities when saturation occurred. In the compact MPCCD, the total intensities are preserved when spilt
-pixels were summed together. However, it has X-ray shields (16 px wide) over amplifiers located at the edges,
+pixels were summed together. However, it has X-ray shields (20 - 25 px wide) over amplifiers located at the edges,
 so the effective pixel area is slightly smaller than older MPCCDs.
 
 If you use higher energy (>= 10 keV), you might want to request the `phase 3` MPCCD.
