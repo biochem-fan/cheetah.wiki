@@ -21,7 +21,7 @@ You can check the status of jobs by
 
     qstat -u $USER # status of your jobs
     qstat          # status of all jobs
-    showq -q       # status of queues
+    qstat -q       # status of queues
 
 ## Submitting a job
 
