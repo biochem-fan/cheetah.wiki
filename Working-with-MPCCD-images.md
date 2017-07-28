@@ -24,9 +24,10 @@ so the effective pixel area is slightly smaller than older MPCCDs.
 If you use higher energy (>= 10 keV), you might want to request the `phase 3` MPCCD.
 Its sensor thickness is 300 um, five times thicker than other MPCCDs.
 This provides higher DQE at higher photon energies.
-((Actually, its back-thinned layout provides higher DQE even at 7 keV, but the difference is
-smaller.))
-The edge pixels (5 px) around phase 3 MPCCD are unreliable and should be masked.
+Actually, its back-thinned layout provides higher DQE even at 7 keV, but the difference is
+smaller.
+
+The edge pixels (5 px) around phase 3 MPCCDs are unreliable and should be masked.
 Moreover, the sensor thickness may cause a parallax effect that leads to radial spot elongation at
 high angles. This can in principle be modeled in DIALS, but not in the current version of CrystFEL.
 
