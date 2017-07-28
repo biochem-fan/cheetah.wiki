@@ -5,7 +5,14 @@ We use the MPCCD Octal detector for SFX experiments. It consists of eight sensor
 
 ## Saturation
 
-**TODO**
+The full well depth of MPCCD is about 3,325,000 (phase III) or 3,800,000 (compact) electrons.
+Note that the values Cheetah outputs are not the numbers of electrons but the numbers of photons multiplied by 10.
+
+If the beam is too strong, the signals are 'spilt' to the neighboring pixels in the read out direction (long edge),
+and causes pixel streaking. As long as the integration box size (--int-radius) is big enough, it does not affect
+data quality very much. **HOWEVER, too strong beams irreversibly damage the detector!** At the same time, you cannot
+bring out full diffraction potential of your crystals with too much attenuation. This is a trade-off. You should
+discuss this issue with your beamline scientists (the author of this documentation does not represent the SACLA facility).
 
 ## Detector versions
 
