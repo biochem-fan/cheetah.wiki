@@ -37,7 +37,7 @@ high angles. This can in principle be modeled in DIALS, but not in the current v
 
 The pipeline automatically defines appropriate masks in the CrystFEL geometry file it generates.
 
-![upper-left quadrant of the phase-3 detector](images/phase3.png)
+![upper-left quadrant of the phase-3 detector](images/phase3.jpg)
 
 The image above shows the upper-left quadrant of an image from a phase-3 MPCCD detector.
 Notice blank (white) borders at the left. These are shadows from amplifier shields.
