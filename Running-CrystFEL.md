@@ -238,10 +238,13 @@ Next, we optimize the beam center by `detector_shift` script in the CrystFEL sui
 The first argument to the script is the stream file and the second is the geometry file.
 
 ```bash
-$ cctbx.python ~sacla_sfx_app/packages/crystfel-0.6.2/scripts/detector-shift dirax-266719-1-505.stream sacla-15jan-505.geom
+$ cctbx.python ~sacla_sfx_app/packages/crystfel-0.6.3/scripts/detector-shift dirax-266719-1-505.stream sacla-15jan-505.geom
 Mean shifts: dx = 0.03 mm,  dy = 0.03 mm
 Applying corrections to sacla-15jan-505.geom, output filename sacla-15jan-505-predrefine.geom
 default res 20000.000000
+
+# actually, you can just run as follows if you source ~sacla_sfx_app/setup.sh
+$ detector-shift dirax-266719-1-505.stream sacla-15jan-505.geom
 ```
 ![Screen shot of detector_shift for 51.0 mm](images/Detector-shift.png)
 
@@ -504,7 +507,7 @@ The hkl file merged by `process_hkl` can be exported into the MTZ format by `cre
 in the CrystFEL suite. Copy the template and edit the file.
 
 ```bash
-cp ~sacla_sfx_app/packages/crystfel-0.6.2/scripts/create-mtz .
+cp ~sacla_sfx_app/packages/crystfel-0.6.3/scripts/create-mtz .
 vim create-mtz
 ```
 Remove the following lines,
