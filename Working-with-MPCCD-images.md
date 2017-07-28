@@ -22,7 +22,7 @@ pixels were summed together. However, it has X-ray shields (20 - 25 px wide) ove
 so the effective pixel area is slightly smaller than older MPCCDs.
 
 If you use higher energy (>= 10 keV), you might want to request the `phase 3` MPCCD.
-Its sensor thickness is 300 nm, five times thicker than other MPCCDs.
+Its sensor thickness is 300 um, five times thicker than other MPCCDs.
 This provides higher DQE at higher photon energies.
 ((Actually, its back-thinned layout provides higher DQE even at 7 keV, but the difference is
 smaller.))
