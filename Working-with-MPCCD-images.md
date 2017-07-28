@@ -2,14 +2,14 @@
 
 We use the MPCCD Octal detector for SFX experiments. It consists of eight sensor panels (or modules).
 
-![Screen shot of hdfsee](images/saturated.png)
+![Screen shot of hdfsee](images/HDFsee.jpg)
 
 ## Saturation
 
 The full well depth of MPCCD is about 3,325,000 (phase III) or 3,800,000 (compact) electrons.
 Note that the values Cheetah outputs are not the numbers of electrons but the numbers of photons multiplied by 10.
 
-![a saturated reflection](images/HDFsee.jpg)
+![a saturated reflection](images/saturated.png)
 
 If the beam is too strong, the signals are 'spilt' to the neighboring pixels in the read out direction (long edge),
 and causes pixel streaking. See the middle spot in the image above.
@@ -36,6 +36,14 @@ Moreover, the sensor thickness may cause a parallax effect that leads to radial 
 high angles. This can in principle be modeled in DIALS, but not in the current version of CrystFEL.
 
 The pipeline automatically defines appropriate masks in the CrystFEL geometry file it generates.
+
+![upper-left quadrant of the phase-3 detector](images/phase3.png)
+
+The image above shows the upper-left quadrant of an image from a phase-3 MPCCD detector.
+Notice blank (white) borders at the left. These are shadows from amplifier shields.
+They are also present in the compact MPCCD. The dark edges (prominent at the right) are
+unreliable pixels sepcific to phase-3 detector. Finally, note radial spot elongations
+due to parallax and bandwidth (1.5 %).
 
 ## Tilt and Twist
 
