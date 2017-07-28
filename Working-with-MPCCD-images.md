@@ -42,7 +42,7 @@ The pipeline automatically defines appropriate masks in the CrystFEL geometry fi
 The image above shows the upper-left quadrant of an image from a phase-3 MPCCD detector.
 Notice blank (white) borders at the left. These are shadows from amplifier shields.
 They are also present in the compact MPCCD. The dark edges (prominent at the right) are
-unreliable pixels sepcific to phase-3 detector. Finally, note radial spot elongations
+unreliable pixels specific to a phase-3 detector. Finally, note the radial spot elongations
 due to parallax and bandwidth (1.5 %).
 
 ## Tilt and Twist
