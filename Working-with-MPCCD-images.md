@@ -26,8 +26,8 @@ The pipeline automatically defines appropriate masks in the CrystFEL geometry fi
 When beam line engineers deploy the detector to the DAPHNIS platform, they do their best to place the
 detector perpendicular to the beam. However, some errors are unavoidable. 
 
-Unfortunately, `geoptimiser` cannot refine tilt and twist, although the latest (2017 Apr) development
-version of CrystFEL allows the z component in the detector fast and slow axis. In principle, we can
+Unfortunately, `geoptimiser` cannot refine tilt and twist, although the latest version (0.6.3) of CrystFEL
+allows the z component in the detector fast and slow axis. In principle, we can
 refine tilt and twist in DIALS and convert the geometry JSON file to the CrystFEL format.
 We have not tested this yet.
 
