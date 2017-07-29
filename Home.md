@@ -29,5 +29,7 @@ First of all, we recommend **all** users to read the following documentations.
    * [[Time resolved experiments (with timing tool)]]
    * [[Processing MPCCD images by DIALS]]
    * [[Processing MPCCD images by cppxfel]] (needs developer version)
-   * [[Processing EIGER images in CrystFEL]] (serial crystallography at synchrotrons)
-   * [[Processing EIGER images by DIALS]] (serial crystallography at synchrotrons)
+
+* Serial crystallography at synchrotrons
+   * [[Processing EIGER images in CrystFEL]]
+   * [[Processing EIGER images by DIALS]]
