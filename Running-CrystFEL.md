@@ -263,6 +263,9 @@ You can change `--min-gradient`, `--threshold` and `--min-snr` arguments for `in
 We use the built-in spot finder in CrystFEL (Zaefferer algorithm) and do not use spot lists 
 from Cheetah for indexing.
 
+*See bottom of this chapter for the `peakfinder8` implemented in CrystFEL 0.6.3.
+It looks promising, but we have not thoroughly tested it yet.*
+
 Let's work under the `zaef-test` directory. Copy the file list and the updated geometry file.
 
 ```bash
@@ -548,3 +551,50 @@ Then run the program.
 This generates `266711-266721-dirax-scale.mtz`, which contains intensities (I).
 You can convert it to structure factor amplitudes (F) by `CTRUNCATE` and solve the
 structure by molecular replacement. Enjoy!
+
+## Notes on peakfinder8 in CrystFEL 0.6.3
+
+CrystFEL 0.6.3 implemented the `peakfinder8` algorithm in Cheetah. It uses radial averages to estimate
+the background level. Preliminary testing shows promising results with higher indexing rates and
+robustness of the default parameters. However, we have not thoroughly validated the data quality yet.
+
+To use `peakfinder8`, the arguments to CrystFEL should change from
+```
+ --peaks=zaef --threshold=400 --min-gradient=100000 --min-snr=5 
+```
+to the following.
+```
+ --peaks=peakfinder8 --threshold=0 --min-snr=5 --min-pix-count=2 --local-bg-radius=3
+```
+
+The above values are CrystFEL's defaults and seem to work fine in most datasets. If you want to tune them,
+use the following script `index-dirax-p8.sh`.
+
+```sh
+#!/bin/bash
+#PBS -l nodes=1:ppn=14
+#PBS -q serial
+
+if [ -n "$PBS_O_WORKDIR" -a "$PBS_ENVIRONMENT" != "PBS_INTERACTIVE" ]; then
+	cd $PBS_O_WORKDIR
+fi
+
+source ~sacla_sfx_app/setup.sh
+
+if [ -z "$TARGET" -o -z "$THRESH" -o -z "$MPX" -o -z "$SNR" -o -z "$LBG" ]; then
+	echo "please set TARGET, THRESH, MPX, LBG and SNR"
+	exit 1
+fi
+
+TARGET=${TARGET%.lst}
+
+indexamajig -i $TARGET.lst -o dirax-$TARGET-p8-th$THRESH-snr$SNR-minpix$MPX-lbg$LBG.stream -j 14 -g sacla-15jan-505-predrefine.geom -p ../lysozyme-opt.cell --indexing=dirax --peaks=peakfinder8 --threshold=$THRESH --min-pix-count=$MPX --local-bg-radius=$LBG --min-snr=$SNR --int-radius=3,4,7
+```
+
+It should be submitted as:
+```sh
+qsub -v TARGET=266719-1.lst,SNR=5,THRESH=0,MPX=2,LBG=3 index-dirax-p8.sh 
+```
+
+We found that higher `threshold` (say 400) is sometimes better. `min-snr`, `local-bg-radius` and `min-pix-count`
+rarely need tuning.
