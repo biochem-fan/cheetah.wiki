@@ -296,7 +296,7 @@ indexamajig -i $TARGET.lst -o dirax-$TARGET-th$THRESH-gr$GRAD-snr$SNR.stream -j 
  --peaks=zaef --threshold=$THRESH --min-gradient=$GRAD --min-snr=$SNR --int-radius=3,4,7
 ```
 
-Try several combinations of parameters. We typically use `threshold` 400, `min-snr` 5 and vary `min-gradient`.
+Try several combinations of parameters. We typically use `threshold` 0 or 400, `min-snr` 5 and vary `min-gradient`.
 
 ```bash
 qsub -v TARGET=266719-1,SNR=5,THRESH=400,GRAD=10000 index-dirax-zaef.sh 
