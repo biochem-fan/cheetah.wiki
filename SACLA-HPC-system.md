@@ -86,3 +86,34 @@ a 4 TB portable HDD should suffice. You can copy your data in the computer room 
 SACLA main building. You can also transfer your data over VPN using `rsync`. The throughput is about
 10 - 25 MB/sec (~ 1.5 TB / day) within Japan. Oversea transfer can suffer from high latency.
 Sometimes `bbcp` helps. Unfortunately, SACLA does not have the Globus endpoint.
+
+To use bbcp, you have to install it in your client (your local computer).
+It is available from http://www.slac.stanford.edu/~abh/bbcp/.
+On the server (SACLA) side, `bbcp` is installed in `~sacla_sfx_app/local/bin`.
+To enable it, you should add
+```sh
+source ~sacla_sfx_app/setup.sh
+```
+to `.bashrc`.
+
+To transfer files, first make the file list using `find`. For example:
+```sh
+find -name "run*.h5" > files.list
+```
+Add the server name by `sed`:
+```
+sed -i -e 's,^,yourname@xhpcfep02:' files.list
+```
+This makes a list like:
+```
+yourname@xhpcfep02:/path/to/file1.h5
+yourname@xhpcfep02:/path/to/file2.h5
+yourname@xhpcfep02:/path/to/file3.h5
+```
+Copy this list to your local computer using `rsync` (or `scp` or `FileZilla`, whatever).
+Then run the bbcp:
+```
+bbcp -P 2 -s 16 -w 100M -I files.lst /path/to/local/destination
+```
+
+For parameter tuning, study the bbcp manual.
