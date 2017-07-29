@@ -93,6 +93,18 @@ If you want to change spot finding paramaters for Cheetah, you can do it here.
 But as written in [Nakane et al, J. Appl. Cryst., 2016](http://scripts.iucr.org/cgi-bin/paper?zw5001),
 the default parameters work well for almost all cases.
 
+Note that we don't use Cheetah's spot list for indexing in CrystFEL. So the spot finding quality by
+Cheetah is not very important. It suffices to distinguish hits from non-hits.
+If you tune parameters very much, you might get 0.5 % more hits, but these images tend to be
+very weak and does not contribute much signal anyway. The author does not think it doesn't worth the efforts. 
+
+We use Cheetah's `peakfinder6` algorithm for spot finding. Sometimes people from other beamlines ask 
+if we should use the `peakfinder8` algorithm, which uses radial averages for spot finding.
+Our answer is no. The reason is two fold. (1) Cheetah doesn't know the optimized geometry during data 
+collection, and (2) we often have shadows from the injector or the vacuum suction, which are not 
+rotationally symmetric. The `peakfinder8` has been implemented in CrystFEL 0.6.3, so you can use it
+for indexing regardless of Cheetah's configuration.
+
 ```bash
 cp /home/sacla_sfx_app/packages/tools/sacla-photon.ini .
 cheetah-dispatcher
