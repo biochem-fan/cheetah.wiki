@@ -133,7 +133,7 @@ if [ -z "$TARGET" -o -z "$CLEN" ]; then
         exit 1
 fi
 
-indexamajig -i $TARGET.lst -o dirax-$TARGET-$CLEN.stream -j 14 -g sacla-15jan-$CLEN.geom -p ../lysozyme.cell \
+indexamajig -i $TARGET.lst -o dirax-$TARGET-$CLEN.stream -j 14 -g sacla-15jan-$CLEN.geom -p lysozyme.cell \
  --indexing=dirax --peaks=zaef --threshold=400 --min-gradient=40000 --min-snr=5 --int-radius=3,4,7
 ```
 
@@ -270,6 +270,7 @@ mkdir zaef-test
 cd zaef-test
 cp ../clen-test/266719-1.lst .
 cp ../clen-test/sacla-15jan-505-predrefine.geom .
+cp ../clen-test/lysozyme-opt.cell .
 ```
 
 We use the following job script called `index-dirax-zaef.sh`.
@@ -291,7 +292,7 @@ if [ -z "$TARGET" -o -z "$THRESH" -o -z "$GRAD" -o -z "$SNR" ]; then
 fi
 
 indexamajig -i $TARGET.lst -o dirax-$TARGET-th$THRESH-gr$GRAD-snr$SNR.stream -j 14 \
- -g sacla-15jan-505-predrefine.geom -p ../lysozyme-opt.cell --indexing=dirax \
+ -g sacla-15jan-505-predrefine.geom -p lysozyme-opt.cell --indexing=dirax \
  --peaks=zaef --threshold=$THRESH --min-gradient=$GRAD --min-snr=$SNR --int-radius=3,4,7
 ```
 
@@ -340,7 +341,8 @@ Create an `indexing` directory and create the list of image files.
 ```bash
 mkdir indexing
 cd indexing
-ln -s ../sacla-15jan-505-predrefine.geom
+ln -s ../clen-test/sacla-15jan-505-predrefine.geom
+cp ../clen-test/lysozyme-opt.cell
 ls ../{266711..266721}-?/run*.h5 |sort|tee 266711-266721.lst
 ```
 
@@ -350,7 +352,7 @@ We can process the images by the following command,
 # NEVER run this on fep!
 indexamajig -i 266711-266721.lst -o 266711-266721-dirax.stream -j 14 \
  -g sacla-15jan-505-predrefine.geom \
- -p ../lysozyme-opt.cell --indexing=dirax \
+ -p lysozyme-opt.cell --indexing=dirax \
  --peaks=zaef --threshold=400 --min-gradient=100000 --min-snr=5 --int-radius=3,4,7
 ```
 
@@ -382,7 +384,7 @@ OUTPUT=`basename $TARGET`
 OUTPUT=${OUTPUT%.h5}
 
 indexamajig -i - -o $OUTPUT-$METHOD.stream -j 14 -g sacla-15jan-505-predrefine.geom \
- -p ../lysozyme-opt.cell --indexing=$METHOD \
+ -p lysozyme-opt.cell --indexing=$METHOD \
  --peaks=zaef --threshold=400 --min-gradient=100000 --min-snr=5 --int-radius=3,4,7 <<EOF
 $TARGET
 EOF
@@ -454,7 +456,7 @@ inp1=${1}1
 inp2=${1}2
 basename=${1%.hkl}
 fom="R1I R2 Rsplit CC CCstar"
-pdb="../lysozyme-opt.cell"
+pdb="lysozyme-opt.cell"
 pg="4/mmm"
 highres="1.9"
 
