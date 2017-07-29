@@ -189,7 +189,12 @@ In this case, the distributions for 51.0 mm have tails to the right and higher S
 distributions for 50.5 mm. Thus, we use 50.5 mm. 
 
 If you look carefully, you might notice that the distributions for 50.5 mm are slightly skewed to the left.
-Probably the best value is in between, say, 50.6 or 50.7 mm. If you have time, try these numbers!
+Probably the best value is in between, say, 50.6 or 50.7 mm. Should we refine the distance to 0.1 mm?
+Every time you exchange the injector, the tip moves a bit. Thus, refinement to 0.1 mm will not be valid
+for another sample loading. Then you might feel tempted to refine the distance for every sample loading.
+But the sample stream wiggles within a run! So, in reality, the improvement is very small if present, 
+and the author does not think it is worth the effort.
+The author refines the distance only up to 0.5 mm, only once for all samples during a beamtime.
 
 Now that we know more accurate cell parameters (remember that they are highly correlated with the detector
 distance), we can update the cell file. Run `othercell` again to get the cell parameters consistent
