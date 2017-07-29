@@ -11,7 +11,7 @@ and cores have been changed.
 
 The computing system is managed by PBS (TORQUE/Maui before upgrade). Although some commands
 resemble those of SGE (UGE) and LSF (used at LCLS), the syntax may be different.
-Study the online manual (man qsub) for details.
+Study the online manual (`man qsub`) for details.
 
 You can submit and check status of jobs from `fep`, xhpcsmp-bl2 and xhpcsmp-bl3.
 
@@ -78,3 +78,11 @@ launch subprocesses in each node (using GNU parallel or ssh).
 You can apply for a priority queue (up to 16 nodes) during the beamtime.
 To apply, ask your SACLA local contact person at least 10 days 
 **BEFORE** your experiment.
+
+## Data size and transfer
+
+The size of hit images resulting from a 48 hr beamtime rarely exceeds 2 TB. Even when the hit rate is very high,
+a 4 TB portable HDD should suffice. You can copy your data in the computer room in the second floor of the
+SACLA main building. You can also transfer your data over VPN using `rsync`. The throughput is about
+10 - 25 MB/sec (~ 1.5 TB / day) within Japan. Oversea transfer can suffer from high latency.
+Sometimes `bbcp` helps. Unfortunately, SACLA does not have the Globus endpoint.
