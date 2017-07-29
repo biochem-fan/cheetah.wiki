@@ -554,11 +554,11 @@ structure by molecular replacement. Enjoy!
 
 ## Notes on peakfinder8 in CrystFEL 0.6.3
 
-CrystFEL 0.6.3 implemented the `peakfinder8` algorithm in Cheetah. It uses radial averages to estimate
-the background level. Preliminary testing shows promising results with higher indexing rates and
+CrystFEL 0.6.3 incorporated Cheetah's `peakfinder8` algorithm. It uses radial averages to estimate
+the background level. Our preliminary tests show promising results with higher indexing rates and
 robustness of the default parameters. However, we have not thoroughly validated the data quality yet.
 
-To use `peakfinder8`, the arguments to CrystFEL should change from
+To use `peakfinder8`, the arguments to CrystFEL should be modified from
 ```
  --peaks=zaef --threshold=400 --min-gradient=100000 --min-snr=5 
 ```
