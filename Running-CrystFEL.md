@@ -152,7 +152,7 @@ for len in `seq 495 5 520`; do ssh cd $PWD ";" qsub -v TARGET=266719-1,CLEN=$len
 If you are working not on SACLA HPC, but locally, try the following (much slower):
 
 ```bash
-for len in `seq 495 5 520`; do TARGET=266719-1 CLEN=$len bash index-dirax-clen.sh; done
+for len in `seq 495 5 520`; do TARGET=266719-1 CLEN=$len sh index-dirax-clen.sh; done
 ```
 
 Examine the indexing rate. The `index_rate` command is a bash function defined as follows.
@@ -446,7 +446,7 @@ wait
 Run this as follows.
 
 ```bash
-bash process_scale.sh 266711-266721-dirax.stream
+sh process_scale.sh 266711-266721-dirax.stream
 ```
 
 Next, we use `stat.sh` script to calculate merging statistics.
@@ -564,11 +564,11 @@ To use `peakfinder8`, the arguments to CrystFEL should be modified from
 ```
 to the following.
 ```
- --peaks=peakfinder8 --threshold=0 --min-snr=5 --min-pix-count=2 --local-bg-radius=3
+ --peaks=peakfinder8 --threshold=400 --min-snr=5 --min-pix-count=2 --local-bg-radius=3
 ```
 
-The above values are CrystFEL's defaults and seem to work fine in most datasets. If you want to tune them,
-use the following script `index-dirax-p8.sh`.
+The above values are CrystFEL's defaults except for the `threshold` and seem to work fine in most datasets.
+If you want to tune them, use the following script `index-dirax-p8.sh`.
 
 ```sh
 #!/bin/bash
