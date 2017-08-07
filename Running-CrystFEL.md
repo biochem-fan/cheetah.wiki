@@ -596,5 +596,5 @@ It should be submitted as:
 qsub -v TARGET=266719-1.lst,SNR=5,THRESH=0,MPX=2,LBG=3 index-dirax-p8.sh 
 ```
 
-We found that higher `threshold` (say 400) is sometimes better. `min-snr`, `local-bg-radius` and `min-pix-count`
+We found that higher `threshold` is sometimes better. `min-snr`, `local-bg-radius` and `min-pix-count`
 rarely need tuning.
