@@ -13,8 +13,11 @@ Note that the values Cheetah outputs are not the numbers of electrons but the nu
 
 If the beam is too strong, the signals are 'spilt' to the neighboring pixels in the read out direction (long edge),
 and causes pixel streaking. See the middle spot in the image above.
-As long as the integration box size (--int-radius) is big enough, it does not affect
-data quality very much. **HOWEVER, too strong beams irreversibly damage the detector!** At the same time, you cannot
+As long as the integration box size (`--int-radius`) is big enough, it does not affect
+data quality very much. 
+We do not reject saturated spots (do not specify `--max-adu`).
+
+**HOWEVER, too strong beams irreversibly damage the detector!** At the same time, you cannot
 bring out full diffraction potential of your crystals with too much attenuation. This is a trade-off. You should
 discuss this issue with your beamline scientists (the author of this documentation does not represent the SACLA facility).
 
