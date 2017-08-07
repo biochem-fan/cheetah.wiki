@@ -1,4 +1,51 @@
 # Optimizing the result
+## Merging with --push-res option
+
+Sometimes the `--push-res` option improves high resolution statistics.
+It applies per-image resolution cutoff.
+
+Save the following script as `process-scale-pr.sh`.
+
+```bash
+#!/bin/bash
+
+inp=$1
+pr=$2
+out=${inp%.stream}-scale-pr$pr.hkl
+pg="4/mmm" # Point group. Use 422 to treat Friedel pairs separately
+
+source ~sacla_sfx_app/setup.sh
+
+process_hkl -y $pg --scale --push-res $pr --odd-only -i $inp -o ${out}1  &
+process_hkl -y $pg --scale --push-res $pr --even-only -i $inp -o ${out}2 &
+process_hkl -y $pg --scale --push-res $pr -i $inp -o $out &
+wait
+```
+
+Run this as 
+
+```bash
+sh process-scale-pr.sh 1.0
+```
+. Try 0.5, 1.0, 1.5, 2.0 and see if it helps.
+When the number of `--push-res` is too small, the completeness of high resolution shells becomes very low.
+Look at completeness as well as CC1/2!
+
+## Merging with partialator
+
+`partialator` can apply B factor scaling, while `process_hkl --scale` can apply only multiplicative scale factors.
+In my experiences, it rarely improved the data quality from `process_hkl --scale --push-res`, as it tended to underweight high resolution reflections.
+However, it did help in a few datasets out of > 100 datasets.
+
+Typically, the command line is as follows. Try various `--push-res` as in `process_hkl`.
+
+```bash
+partialator -i input.stream -o merged.hkl -m unity -j14 -n3 --output-every-cycle -y 4/mmm --push-res 1.0
+```
+
+It outputs odd and even half sets as well as a full dataset.
+`-n 3` specifies three iterations. `--output-every-cycle` helps to find the best number of iterations.
+
 ## Optimization of detector metrology
 
 The MPCCD consists of eight sensor modules, each having 512 x 1024 pixels. The physical 
