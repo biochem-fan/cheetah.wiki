@@ -107,11 +107,11 @@ for indexing regardless of Cheetah's configuration.
 
 ```bash
 cp /home/sacla_sfx_app/packages/tools/sacla-photon.ini .
-cheetah-dispatcher
+cheetah-dispatcher # ADD --bl=2 IF YOU ARE AT THE BEAMLINE 2!
 ```
 
 If you have a priority queue allocated for your beamtime, you can specify it as `--queue=occupancy`, where
-`occupancy` is the name of the queue.
+`occupancy` is the name of the queue. __Add `--bl=2` if you are working at the beamline 2.__
 
 ## Submit jobs
 
