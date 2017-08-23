@@ -107,15 +107,19 @@ for indexing regardless of Cheetah's configuration.
 
 ```bash
 cp /home/sacla_sfx_app/packages/tools/sacla-photon.ini .
-cheetah-dispatcher # ADD --bl=2 IF YOU ARE AT THE BEAMLINE 2!
+cheetah-dispatcher
 ```
 
 If you have a priority queue allocated for your beamtime, you can specify it as `--queue=occupancy`, where
-`occupancy` is the name of the queue. __Add `--bl=2` if you are working at the beamline 2.__
+`occupancy` is the name of the queue.
+
+By default, the beam line 2 is selected, since most SFX experiments will be performed there after
+the 2017B season. If your data are collected in the beam line 3, make sure you choose `BL3` in the GUI. 
+You can also add `--bl=3` to the command line to make it the default.
 
 ## Submit jobs
 
-Type "266711-266721" to the "Run ID" text box and click the "Submit" button.
+Type "266711-266721" to the "Run ID" text box, choose "BL3" and click the "Submit" button.
 During your beamtime, you have to specify your own run number, of course.
 
 You can omit the second number. Then Cheetah will automatically 
@@ -127,15 +131,8 @@ runs from 266711 to the latest runs!)
 
 ### Low level fitering
 
-The "MaxI threshold" textbox controls the threshold for the low level fitering (LLF).
-Since we do not use LLF nowadays, just leave it 0 (disabled).
-    
-LLF calculates the maximal pixel value within the ROI (region of interest). 
-Cheetah can skip images whose LLF value is less than the threshold.
-This is similar to the veto system at LCLS. This was useful to accelerate the
-processing in 2014 but no longer necessary because the performance has been improved.
-
-For the details, read [Nakane et al, J. Appl. Cryst., 2016](http://scripts.iucr.org/cgi-bin/paper?zw5001).
+As described in [Nakane et al, J. Appl. Cryst., 2016](http://scripts.iucr.org/cgi-bin/paper?zw5001), 
+low-level filtering (LLF) is no longer used and removed from the GUI.
 
 ## Monitor the progress
 
