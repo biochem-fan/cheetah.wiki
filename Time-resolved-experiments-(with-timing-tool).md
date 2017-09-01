@@ -10,6 +10,8 @@ but you might want to bin images further. The actual method to get t0 (absolute 
 relative jitter by the timing monitor depends on your experiment and is not discussed here. We assume
 that you know which bin each image (tag) should go to.
 
+(See also [[Dealing with unusual geometry and mask]] if you have big shadow from the laser beam stop)
+
 ## Using partialator
 
 With `partialator`, you can specify
