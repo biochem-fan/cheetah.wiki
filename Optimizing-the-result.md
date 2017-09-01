@@ -217,3 +217,24 @@ The highest resolution shells were:
 ```
 
 Thus, the data quality has been improved.
+
+## Using optimized parameters in the pipeline
+
+If you collect many data from a single sample (e.g. in time-resolved studies), you can tell the pipeline
+to use optimized parameters in CrystFEL. Then you can just `cat` stream files in subdirectories
+and merge them without re-running `indexamajig`. This saves your time.
+
+Re-start `cheetah-dispatcher` with the `crystfel_args` parameter. This argument is passed to `indexamajig` and
+overrides pipeline's defaults. For example,
+
+```
+cheetah-dispatcher --crystfel_args="--indexing=dirax --threshold=1000 --min-snr=3.5 --peaks=peakfinder8 --int-radius=4,5,7 -g ../optimized.geom -p ../sfx.cell"
+```
+
+This tells the pipeline to use `optimized.geom` instead of the auto-generated geometry file.
+Note that you need to add `../` to the path; the path is relative to subdirectories for each run.
+
+We do _NOT_ recommend you to work in this way unless you are certain about samples and parameters.
+When a cell parameter is specified and the indexing method does not contain the `raw` flag,
+CrystFEL will reject indexing results that do not match the specified cell.
+So you risk missing unexpected cell parameter changes or precipitation of salts.
