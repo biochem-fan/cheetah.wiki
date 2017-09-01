@@ -1,3 +1,5 @@
+# Dealing with unusual geometry and mask
+
 ## Shifting the beam center
 
 If the beam center is shifted by more than a few pixels, CrystFEL cannot index at all
