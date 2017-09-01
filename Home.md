@@ -27,6 +27,7 @@ First of all, we recommend **all** users to read the following documentations.
    * [[Experimental phasing]]
    * [[Time resolved experiments (without timing tool)]]
    * [[Time resolved experiments (with timing tool)]]
+   * [[Dealing with unusual geometry and mask]]
    * [[Processing MPCCD images by DIALS]]
    * [[Processing MPCCD images by cppxfel]] (needs developer version)
 
