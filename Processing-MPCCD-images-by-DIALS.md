@@ -56,17 +56,17 @@ indexing {
         space_group = P43212
         unit_cell = 78.9 78.9 38.1 90 90 90
     }
-    method = real_space_grid_search
+    method = fft1d
 
-    # sometimes fft1d works better
-    # method = fft1d
+    # sometimes real_space_grid_search works better
+    # method = real_space_grid_search
 
     # needs to be sufficiently high
     refinement_protocol.d_min_start = 2.0
 
     # dramatically increases accepted spots in real_space_grid_search
-    index_assignment.method = local
-    optimise_initial_basis_vectors = True
+    # index_assignment.method = local
+    # optimise_initial_basis_vectors = True
 }
 
 spotfinder {
@@ -82,7 +82,7 @@ refinement {
         spherical_relp_model = True
 
         beam.fix = all
-        detector.fix_list = Dist,Tau1
+        detector.fix = all
         auto_reduction {
             action = fix
             min_nref_per_parameter = 1
@@ -93,7 +93,6 @@ refinement {
                     tie_to_target {
                         values = 78.9,78.9,38.1,90,90,90
                         sigmas = 1,1,1,0,0,0
-                        apply_to_all = True
                     }
                 }
             }
@@ -108,7 +107,7 @@ integration {
         algorithm = simple
         simple {
             model.algorithm = linear2d
-            outlier.algorithm = tukey
+            outlier.algorithm = simple
         }
     }
 }
@@ -183,7 +182,6 @@ refinement {
                     tie_to_target {
                         values = 78.9,78.9,38.1,90,90,90
                         sigmas = 1,1,1,0,0,0
-                        apply_to_all = True
                     }
                 }
             }
