@@ -25,7 +25,7 @@ You can also use the circle fitting feature in iMOSFLM to find the beam center. 
 
 ## Generating the pixel mask
 
-DIALS respects the pixel mask in the master h5. If you want to add more masks (i.e. beam stop, rings, etc), you can use `dials.generate_mask`.
+DIALS respects the pixel mask in the master h5. If you want to add more masks (i.e. beam stop, rings, etc), you can use `dials.generate_mask`. `untrusted.rectangle` specifies coordinates in the x0,x1,y1,y2 order.
 
 ```sh
 dials.generate_mask datablock.json resolution_range=2.85,2.91 resolution_range=2.45,2.5 \
@@ -105,17 +105,17 @@ indexing {
         space_group = P43212
         unit_cell = 78.9 78.9 38.1 90 90 90
     }
-    method = real_space_grid_search
+    method = fft1d
 
-    # sometimes fft1d works better
-    # method = fft1d
+    # sometimes real_space_grid_search works better
+    # method = real_space_grid_search
 
     # needs to be sufficiently high
     refinement_protocol.d_min_start = 2.0
 
     # dramatically increases accepted spots in real_space_grid_search
-    index_assignment.method = local
-    optimise_initial_basis_vectors = True
+    # index_assignment.method = local
+    # optimise_initial_basis_vectors = True
 
     # don't know why this is necessary in some cases
     stills.ewald_proximal_volume_max = 0.05
@@ -135,7 +135,7 @@ refinement {
         # spherical_relp_model = True
 
         beam.fix = all
-        detector.fix_list = Dist,Tau1
+        detector.fix = all
         auto_reduction {
             action = fix
             min_nref_per_parameter = 1
@@ -146,7 +146,6 @@ refinement {
                     tie_to_target {
                         values = 78.9,78.9,38.1,90,90,90
                         sigmas = 1,1,1,0,0,0
-                        apply_to_all = True
                     }
                 }
             }
@@ -163,7 +162,7 @@ integration {
         algorithm = simple
         simple {
             model.algorithm = linear2d
-            outlier.algorithm = tukey
+            outlier.algorithm = simple
         }
     }
 }
