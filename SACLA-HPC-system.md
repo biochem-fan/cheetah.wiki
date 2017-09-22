@@ -75,7 +75,7 @@ launch subprocesses in each node (using GNU parallel or ssh).
 
 ## Priority queue
 
-You can apply for a priority queue (up to 16 nodes) during the beamtime.
+You can apply for a priority queue (up to 10 nodes) during the beamtime.
 To apply, ask your SACLA local contact person at least 10 days 
 **BEFORE** your experiment.
 
