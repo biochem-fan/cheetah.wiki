@@ -7,6 +7,15 @@ see http://xhpcfep.hpc.spring8.or.jp/ (unavailable from the internet; use VPN).
 NOTE: SACLA HPC system was upgraded in 2016 summer. The job system and the numbers of nodes 
 and cores have been changed.
 
+## VPN client for Linux
+
+Linux users can use openconnect (http://www.infradead.org/openconnect/). Most Linux distributions
+contain it with NetworkManager GUI in the package system. If you do not have
+a root privilege for the client computer (e.g. HPC system at your home institution), 
+you can technically run it in the port-forwarding mode or as a SOCKS proxy. 
+See http://www.infradead.org/openconnect/nonroot.html for details.
+Of course you should make sure this is allowed by the IT policy at your institution.
+
 ## Job system
 
 The computing system is managed by PBS (TORQUE/Maui before upgrade). Although some commands
