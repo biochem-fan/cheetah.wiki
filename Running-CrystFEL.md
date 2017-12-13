@@ -393,6 +393,9 @@ indexamajig -i 266711-266721.lst -o 266711-266721-dirax.stream -j 14 \
  -g sacla-15jan-505-predrefine.geom \
  -p lysozyme-opt.cell --indexing=dirax \
  --peaks=peakfinder8 --threshold=0 --min-pix-count=2 --local-bg_radius=3 --min-snr=5 --int-radius=3,4,7
+
+# if you want to use the zaef algorithm, the last line would be:
+#  --peaks=zaef --threshold=400 --min-gradient=100000 --min-snr=5 --int-radius=3,4,7
 ```
 
 but we can speed up by using one node for each HDF5 file.
