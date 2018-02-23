@@ -10,7 +10,6 @@ the online pipeline.
 
 The online version of Cheetah must be executed on the online analysis
 server, which is a dedicated node similar to fast feedback (FFB) nodes at LCLS.
-Thus, **you must apply for disk space on the online analysis server BEFORE your beamtime**.
 
 First, connect to the online analysis server. This node is available from
 the beam line computers only (not from VPN).
