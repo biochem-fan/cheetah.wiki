@@ -6,6 +6,8 @@ a member of the facility.
 
 In case of trouble, please contact me by mail or through the "Issues" page.
 
+Currently (May, 2018), this tutorial and the pipeline use CrystFEL 0.6.3. Some command-line options have changed in CrystFEL 0.7.0. The documentation and installation at SACLA will be updated after testing.
+
 ## References
 
 First of all, we recommend **all** users to read the following documentations.
