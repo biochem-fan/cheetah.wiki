@@ -13,7 +13,7 @@ To mimic the real world situation, we do not use the refined geometry but start 
 
 As discussed in this wiki, we processed by (1) optimizing the detector distance (2) optimizing the beam center (3) optimizing the spot finding parameters (4) bulk indexing (5) metrology refinement (6) re-integration.
 
-### 1 & 2 optimizing the detector distance and the beam centre
+### 1 & 2. optimizing the detector distance and the beam centre
 
 In the `clen-test` folder, first make geometry files with varying the detector distance.
 
@@ -162,3 +162,11 @@ Using this refined geometry, all images were re-processed.
 Now 5824 out of 6505 images were indexed. Rerunning `geoptimiser` again did not improve the RMSD.
 
 Thus we took this stream file for merging.
+
+### 7. merging
+
+TO BE WRITTEN
+
+## Processing with DIALS
+
+TO BE WRITTEN
