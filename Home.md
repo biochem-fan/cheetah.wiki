@@ -36,3 +36,6 @@ First of all, we recommend **all** users to read the following documentations.
 * Serial crystallography at synchrotrons
    * [[Processing EIGER images in CrystFEL]]
    * [[Processing EIGER images by DIALS]]
+
+* Processing Examples
+   * [[Experimental Phasing of Proteinase K]]
