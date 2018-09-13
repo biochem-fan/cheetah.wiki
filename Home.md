@@ -8,7 +8,7 @@ In case of trouble, please contact me by mail or through the "Issues" page.
 
 Currently (May, 2018), this tutorial and the pipeline use CrystFEL 0.6.3. Some command-line options have changed in CrystFEL 0.7.0. The documentation and installation at SACLA will be updated after testing.
 
-**NOTE:** Since September 2018, we can no longer access old per-shot metadata in the database (SyncDAQ DB). This means that per-shot wavelengths of the test dataset used in this tutorial is unavailable. The pipeline will use the configured wavelength (7 keV) instead of actual measured values. The output of each step will be different from the text and the final data quality will be lower.
+**NOTE:** Since September 2018, we can no longer access old per-shot metadata in the database (SyncDAQ DB). This means that per-shot wavelengths of the test dataset used in this tutorial are unavailable. The pipeline will use the configured wavelength (7 keV) instead of actual measured values. The output of each step will be different from the text and the final data quality will be lower.
 
 ## References
 
