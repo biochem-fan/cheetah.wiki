@@ -40,7 +40,7 @@ However, it did help in a few datasets out of > 100 datasets.
 Typically, the command line is as follows. Try various `--push-res` as in `process_hkl`.
 
 ```bash
-partialator -i input.stream -o merged.hkl -m unity -j14 -n3 --output-every-cycle -y 4/mmm --push-res 1.0
+partialator -i input.stream -o merged.hkl -m unity -j16 -n3 --output-every-cycle -y 4/mmm --push-res 1.0
 ```
 
 It outputs odd and even half sets as well as a full dataset.
