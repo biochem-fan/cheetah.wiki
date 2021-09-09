@@ -45,8 +45,8 @@ Prepare `index.phil` as follows:
 # uncomment below if you have converted the CrystFEL geometry file
 # input.reference_geometry = geometry.json
 
-# you can use 14 cores in the serial queue
-mp.nproc = 14
+# you can use up to 48 cores in the serial queue but I recommend using one third of it per job
+mp.nproc = 16
 
 # get more info
 verbosity = 3
@@ -123,7 +123,8 @@ Run `dials.stills_process` on first several runs. We use the following job submi
 
 ```sh
 #!/bin/bash
-#PBS -l nodes=1:ppn=14
+#PBS -l nodes=1:ppn=16
+#PBS -l mem=50g
 #PBS -q serial
 
 if [ -n "$PBS_O_WORKDIR" -a "$PBS_ENVIRONMENT" != "PBS_INTERACTIVE" ]; then
