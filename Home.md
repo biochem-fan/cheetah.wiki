@@ -8,7 +8,9 @@ In case of trouble, please contact me by mail or through the "Issues" page.
 
 Currently (Feb, 2020), this tutorial and the pipeline use CrystFEL 0.6.3. Newer versions of CrystFEL up to 0.9.0 are also  available on the SACLA HPC system.
 
-**NOTE:** Since September 2018, we can no longer access old per-shot metadata in the database (SyncDAQ DB). This means that per-shot wavelengths of the test dataset used in this tutorial are unavailable. The pipeline will use the configured wavelength (7 keV) instead of actual measured values. The output of each step will be slightly different from the text.
+**NOTE:**
+To access the tutorial dataset on the SACLA HPC, you have to add `LLST_PATH="/gpfs/:/home/software/examples/ExpData/gpfs/"` to your `~/.bashrc`, because the dataset is old and stored in a different location.
+After you finish the tutorial, please *remove this line*; this line modifies the data path and prevents access to newer datasets.
 
 ## References
 
