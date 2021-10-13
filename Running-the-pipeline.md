@@ -51,15 +51,29 @@ processing only after the run has been completed, making a run bigger increases 
 latency of data processing. You need at least 50 dark images in each run to get a
 reliable estimate of the dark current.
 
-## Start the pipeline
+## Log in to the SACLA HPC
 
-First, establish a VPN connection to SACLA. Then log in to the `fep` node (front end processor).
+First, establish a VPN connection to SACLA. Then log in to the `xhpcfep` node (fep stands for front end processor).
 If you are on site, you can use `xhpcsmp-bl3` (or xhpcsmp-bl2 for beamline BL2), which is more powerful.
 
 ```bash
-ssh -Y yourname@fep # VPN
+ssh -Y yourname@xhpcfep # VPN
 ssh -Y yourname@xhpcsmp-bl3.hpc.spring8.or.jp # on site
 ````
+
+Once connected, you have to set up public key authentication.
+Please run `ssh xfer`.
+If this does not ask you a password, you don't need this step; please skip to the next section.
+Otherwise, run the following.
+
+```bash
+mkdir -p ~/.ssh
+ssh-keygen -t ed25519 # create a key pair
+cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys # add this to the allowed list
+```
+Please run `ssh xfer` again and make sure it no longer asks you a password.
+
+## Start the pipeline
 
 Next, create and go to your work directory.
 
