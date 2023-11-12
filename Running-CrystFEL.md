@@ -300,7 +300,7 @@ fi
 
 TARGET=${TARGET%.lst}
 
-indexamajig -i $TARGET.lst -o dirax-$TARGET-p8-th$THRESH-snr$SNR-minpix$MPX-lbg$LBG.stream -j 16 -g sacla-15jan-505-predrefine.geom -p ../lysozyme-opt.cell --indexing=dirax --peaks=peakfinder8 --threshold=$THRESH --min-pix-count=$MPX --local-bg-radius=$LBG --min-snr=$SNR --int-radius=3,4,7
+indexamajig -i $TARGET.lst -o dirax-$TARGET-p8-th$THRESH-snr$SNR-minpix$MPX-lbg$LBG.stream -j 16 -g sacla-15jan-505-predrefine.geom -p lysozyme-opt.cell --indexing=dirax --peaks=peakfinder8 --threshold=$THRESH --min-pix-count=$MPX --local-bg-radius=$LBG --min-snr=$SNR --int-radius=3,4,7
 ```
 
 If you want to try the traditional `zaef` algorithm, make `index-dirax-zaef.sh` as well.
@@ -382,7 +382,7 @@ Create an `indexing` directory and create the list of image files.
 mkdir indexing
 cd indexing
 ln -s ../clen-test/sacla-15jan-505-predrefine.geom
-cp ../clen-test/lysozyme-opt.cell
+cp ../clen-test/lysozyme-opt.cell .
 ls ../{266711..266721}-?/run*.h5 |sort|tee 266711-266721.lst
 # the above syntax {X..Y} does not work on csh. This tutorial assumes you use bash.
 # In csh, replace {X..Y} with `seq X Y`
