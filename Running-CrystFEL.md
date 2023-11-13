@@ -431,7 +431,7 @@ OUTPUT=${OUTPUT%.h5}
 
 indexamajig -i - -o $OUTPUT-$METHOD.stream -j 16 -g sacla-15jan-505-predrefine.geom \
  -p lysozyme-opt.cell --indexing=$METHOD \
- --peaks=peakfinder8 --threshold=0 --min-pix-count=2 --local-bg_radius=3 --min-snr=5 --int-radius=3,4,7 <<EOF
+ --peaks=peakfinder8 --threshold=0 --min-pix-count=2 --local-bg-radius=3 --min-snr=5 --int-radius=3,4,7 <<EOF
 $TARGET
 EOF
 ```
