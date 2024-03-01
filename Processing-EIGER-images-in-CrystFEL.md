@@ -7,22 +7,23 @@ This has nothing to do with SACLA but may be useful for serial crystallography a
 Save the following script as `make_mask.py`.
 
 ```python
+# 2024-Mar-01: updated for Python 3 and latest h5py
 import h5py
 import sys
 
 if len(sys.argv) != 3 and len(sys.argv) != 4:
-    print "Usage: %s master.h5 mask.h5 [dials_mask.pickle]" % sys.argv
+    print("Usage: %s master.h5 mask.h5 [dials_mask.pickle]" % sys.argv)
     sys.exit(-1)
 
 f = h5py.File(sys.argv[1], "r")
-mask = f["/entry/instrument/detector/detectorSpecific/pixel_mask"].value
+mask = f["/entry/instrument/detector/detectorSpecific/pixel_mask"][()]
 f.close()
 
 if (len(sys.argv) == 4):
     import numpy as np
-    import cPickle as pickle
+    import pickle
 
-    m = pickle.load(open(sys.argv[3]))[0].as_numpy_array()
+    m = pickle.load(open(sys.argv[3], "rb"))[0].as_numpy_array()
     mask[m == False] = 1
 
 # Add more masks (horizontal lines in the middle of ASICs)
@@ -37,7 +38,7 @@ mask[3010:3016,:] = 1
 mask[3561:3566,:] = 1
 mask[4112:4118,:] = 1
 
-out = h5py.File(sys.argv[2])
+out = h5py.File(sys.argv[2], "w")
 out["pixel_mask"] = mask
 out.close()
 ```
