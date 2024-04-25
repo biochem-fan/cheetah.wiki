@@ -32,6 +32,9 @@ This missing feature is [one of the earliest issues](https://github.com/HDFGroup
 Building HDF5 with CMake is very tricky!
 Carefully follow guidances in [release_docs/INSTALL_CMake.txt](https://github.com/HDFGroup/hdf5/blob/develop/release_docs/INSTALL_CMake.txt).
 
+It is essential that all files and directories have **the exact name**.
+For example, `zlib-1.3.1.tar.gz` is not picked up by the build script and the resulting library lacks deflate filter support.
+
 ```sh
 wget https://github.com/HDFGroup/hdf5/archive/refs/tags/hdf5_1.14.4.2.tar.gz
 # rsync to the HPC
@@ -75,8 +78,12 @@ sed -i.bak -e s,packages/hdf5-1.14.4.2-build/HDF_Group/HDF5/1.14.4,local/HDF_Gro
 ```
 
 A good new is that HDF5 libraries built in this way can read EIGER HDF5 files without setting `HDF5_PLUGIN_PATH`.
+This can be confirmed by:
 
-## CrystFEL 0.11
+```
+h5dump -d /entry/data/data -s 0 -S 1 -c 1 -k 1 some_EIGER_dataset_data_000001.h5 
+```
+### CrystFEL 0.11
 
 Because we do not have internet access, we have to disable automatic downloading of dependencies.
 
@@ -98,6 +105,8 @@ export PKG_CONFIG_PATH=/home/sacla_sfx_app/local/HDF_Group/HDF5/1.14.4.2/lib/pkg
 ninja -C build
 ```
 
+We do not "install" this, because [Ninja install strips rpath](https://github.com/mesonbuild/meson/issues/6541) and causes various problems.
+
 This shows following missing libraries but they are inconsequential:
 
 - We do not use on-the-fly related features.
@@ -117,7 +126,7 @@ Program pandoc found: NO
 Program pandoc found: NO
 ```
 
-## Millepede
+### Millepede
 
 ```sh
 
@@ -132,3 +141,22 @@ cp pede ~/local/bin
 ```
 
 For unknown reasons, compilation was unsuccessful with newer GCCs, saying "undefined reference to `_gfortran_os_error_at'".
+
+## Changes to the geometry file
+
+We have to comment out these lines:
+
+```
+;mask_good = 0x00            ; instead, we can specify bad regions below if necessary
+;mask_bad = 0xFF
+```
+
+Otherwise CrystFEL 0.11.0 complains: "You have specified good/bad bits for mask 0 of panel q1, but not the mask location."
+
+Add this *after* panels are defined to enable geometry refinement by Millipede:
+
+```
+group_all = q1,q2,q3,q4,q5,q6,q7,q8
+```
+
+Unlike rigid groups, [groups cannot be defined before its panels are defined](https://github.com/taw10/crystfel/issues/10).
