@@ -66,10 +66,61 @@ We have to fix the path.
 
 ```
 cd /home/sacla_sfx_app/local/HDF_Group/HDF5/1.14.4.2/lib/pkgconfig
-sed -i.bak -e s,packages/hdf5-1.14.4.2-build,local,g *.pc
+sed -i.bak -e s,packages/hdf5-1.14.4.2-build/HDF_Group/HDF5/1.14.4,local/HDF_Group/HDF5/1.14.4.2,g *.pc
 
 # This replaces the wrong prefix
 # prefix=/home/sacla_sfx_app/packages/hdf5-1.14.4.2-build/HDF_Group/HDF5/1.14.4
 # into
-# prefix=/home/sacla_sfx_app/local/HDF_Group/HDF5/1.14.4
+# prefix=/home/sacla_sfx_app/local/HDF_Group/HDF5/1.14.4.2
 ```
+
+A good new is that HDF5 libraries built in this way can read EIGER HDF5 files without setting `HDF5_PLUGIN_PATH`.
+
+## CrystFEL 0.11
+
+Because we do not have internet access, we have to disable automatic downloading of dependencies.
+
+```sh
+wget https://www.desy.de/~twhite/crystfel/crystfel-0.11.0.tar.gz
+# rsync to the HPC
+
+tar xzvf crystfel-0.11.0.tar.gz
+cd crystfel-0.11.0
+~/packages/meson-1.4.0/meson.py setup build --wrap-mode=nodownload
+ninja -C build
+```
+
+This shows following missing libraries but they are inconsequential:
+
+- We do not use on-the-fly related features.
+- We can export MTZ files via `create-mtz`.
+- Millepede can be built separately (see below).
+
+```
+Found CMake: NO
+Run-time dependency libzmq found: NO (tried pkgconfig and cmake)
+Run-time dependency libasapo-producer found: NO (tried pkgconfig and cmake)
+Run-time dependency seedee found: NO (tried pkgconfig and cmake)
+Run-time dependency libccp4c found: NO (tried pkgconfig and cmake)
+Run-time dependency msgpack-c found: NO (tried pkgconfig and cmake)
+Run-time dependency msgpack found: NO (tried pkgconfig and cmake)
+Subproject  millepede is buildable: NO (disabling)
+Program pandoc found: NO
+Program pandoc found: NO
+```
+
+## Millepede
+
+```sh
+
+wget https://gitlab.desy.de/claus.kleinwort/millepede-ii/-/archive/V04-16-01/millepede-ii-V04-16-01.tar.gz
+# rsync to the HPC
+
+tar xzvf millepede-ii-V04-16-01.tar.gz 
+cd millepede-ii-V04-16-01/
+make # do not use -jX!
+
+cp pede ~/local/bin
+```
+
+For unknown reasons, compilation was unsuccessful with newer GCCs, saying "undefined reference to `_gfortran_os_error_at'".
