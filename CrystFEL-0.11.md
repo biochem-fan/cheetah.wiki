@@ -86,6 +86,14 @@ wget https://www.desy.de/~twhite/crystfel/crystfel-0.11.0.tar.gz
 
 tar xzvf crystfel-0.11.0.tar.gz
 cd crystfel-0.11.0
+
+# module load gsl/2.7_gcc-4.8.5
+# Meson uses pkg-config. The SALCA-provided module sets
+# CPATH, LD_LIBRARY_PATH, LIBRARY_PATH but not PKG_CONFIG_PATH.
+# Thus one ends up using GSL 2.7's header but linking to the system provided GSL 1.15!
+
+module load python/3.8.10_gcc-4.8.5
+export PKG_CONFIG_PATH=/home/sacla_sfx_app/local/HDF_Group/HDF5/1.14.4.2/lib/pkgconfig:/home/sacla_sfx_app/local/lib64/pkgconfig:/home/software/local/gsl-2.7_gcc-4.8.5/lib/pkgconfig:/usr/share/pkgconfig
 ~/packages/meson-1.4.0/meson.py setup build --wrap-mode=nodownload
 ninja -C build
 ```
