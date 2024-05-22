@@ -81,12 +81,14 @@ refinement {
         # not sure which is better. The default is False
         spherical_relp_model = True
 
-        beam.fix = all
-        detector.fix = all
-        auto_reduction {
-            action = fix
-            min_nref_per_parameter = 1
-        }
+        # As of 2024, these are no longer necessary; they are default.
+        # beam.fix = all
+        # detector.fix = all
+        # auto_reduction {
+        #     action = fix
+        #    min_nref_per_parameter = 1
+        # }
+
         crystal {
             unit_cell {
                 restraints {
@@ -100,23 +102,25 @@ refinement {
     }
 }
 
-integration {
-    integrator = stills
-    profile.fitting = False
-    background {
-        algorithm = simple
-        simple {
-            model.algorithm = linear2d
-            outlier.algorithm = simple
-        }
-    }
-}
-
-profile {
-    gaussian_rs {
-        min_spots.overall = 0
-    }   
-}
+# As of 2024, below are no longer necessary; they are default
+# except outlier.algorithm (plane is the default).
+# integration {
+#    integrator = stills
+#    profile.fitting = False
+#    background {
+#        algorithm = simple
+#        simple {
+#            model.algorithm = linear2d
+#            outlier.algorithm = simple
+#        }
+#    }
+#}
+#
+#profile {
+#    gaussian_rs {
+#        min_spots.overall = 0
+#    }   
+#}
 ```
 
 Run `dials.stills_process` on first several runs. We use the following job submission script `run-dials.sh`.
