@@ -96,24 +96,25 @@ mask_bad  = 0xFF
 ```
 If you have many datasets, the following script `generate_eiger_geom.py` might be useful:
 ```python
+# 2024-Oct-24: updated for Python 3 
 import h5py
 import sys
 
 if len(sys.argv) != 2:
-    print "Usage: %s master.h5 > eiger.geom"
+    print("Usage: dials.python generate_eiger_geom.py master.h5 > eiger.geom")
     sys.exit(-1)
 
 f = h5py.File(sys.argv[1], "r")
 
 metadata = {}
-metadata["photon_energy"] = 12398.0 / f["/entry/instrument/beam/incident_wavelength"].value
+metadata["photon_energy"] = 12398.0 / f["/entry/instrument/beam/incident_wavelength"][()]
 metadata["adu_per_eV"] = 1 / metadata["photon_energy"]
-metadata["clen"] = f["/entry/instrument/detector/detector_distance"].value
-metadata["max_adu"] = f["/entry/instrument/detector/detectorSpecific/countrate_correction_count_cutoff"].value
-metadata["det_x"] = f["/entry/instrument/detector/detectorSpecific/x_pixels_in_detector"].value - 1
-metadata["det_y"] = f["/entry/instrument/detector/detectorSpecific/y_pixels_in_detector"].value - 1
-metadata["center_x"] = - f["/entry/instrument/detector/beam_center_x"].value
-metadata["center_y"] = - f["/entry/instrument/detector/beam_center_y"].value
+metadata["clen"] = f["/entry/instrument/detector/detector_distance"][()]
+metadata["max_adu"] = f["/entry/instrument/detector/detectorSpecific/countrate_correction_count_cutoff"][()]
+metadata["det_x"] = int(f["/entry/instrument/detector/detectorSpecific/x_pixels_in_detector"][()]) - 1
+metadata["det_y"] = int(f["/entry/instrument/detector/detectorSpecific/y_pixels_in_detector"][()]) - 1
+metadata["center_x"] = - f["/entry/instrument/detector/beam_center_x"][()]
+metadata["center_y"] = - f["/entry/instrument/detector/beam_center_y"][()]
 
 f.close()
 
@@ -150,7 +151,7 @@ mask_good = 0x00
 mask_bad  = 0xFF\
 """
 
-print template.format(**metadata)
+print(template.format(**metadata))
 ```
 
 ## CrystFEL input file list
