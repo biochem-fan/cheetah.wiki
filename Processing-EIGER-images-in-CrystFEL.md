@@ -71,6 +71,13 @@ clen            = 0.500 ; /entry/instrument/detector/detector_distance
 res             = 13333.3 ; 1 m / 75 um
 max_adu         = 245900 ; /entry/instrument/detector/detectorSpecific/countrate_correction_count_cutoff
 
+; used by geoptimiser
+rigid_group_0 = 0
+rigid_group_collection_0 = 0
+
+mask_good = 0x00
+mask_bad  = 0xFF
+
 0/min_fs        = 0
 0/max_fs        = 4149 ; /entry/instrument/detector/detectorSpecific/x_pixels_in_detector - 1
 0/min_ss        = 0
@@ -84,19 +91,12 @@ max_adu         = 245900 ; /entry/instrument/detector/detectorSpecific/countrate
 0/dim0 = %
 0/dim1 = ss
 0/dim2 = fs
-
-; used by geoptimiser
-rigid_group_0 = 0
-rigid_group_collection_0 = 0
-
 0/mask = /pixel_mask
 0/mask_file = mask.h5
-mask_good = 0x00
-mask_bad  = 0xFF
 ```
 If you have many datasets, the following script `generate_eiger_geom.py` might be useful:
 ```python
-# 2024-Oct-24: updated for Python 3 
+# 2024-Oct-24: updated for Python 3, reordered items for newer CrystFEL
 import h5py
 import sys
 
@@ -127,6 +127,13 @@ clen            = {clen:.4f}; /entry/instrument/detector/detector_distance
 res             = 13333.3 ; 1 m / 75 um
 max_adu         = {max_adu:.1f} ; /entry/instrument/detector/detectorSpecific/countrate_correction_count_cutoff
 
+; used by geoptimiser
+rigid_group_0 = 0
+rigid_group_collection_0 = 0
+
+mask_good = 0x00
+mask_bad  = 0xFF
+
 0/min_fs        = 0
 0/max_fs        = {det_x:d} ; /entry/instrument/detector/detectorSpecific/x_pixels_in_detector - 1
 0/min_ss        = 0
@@ -140,15 +147,8 @@ max_adu         = {max_adu:.1f} ; /entry/instrument/detector/detectorSpecific/co
 0/dim0 = %
 0/dim1 = ss
 0/dim2 = fs
-
-; used by geoptimiser
-rigid_group_0 = 0
-rigid_group_collection_0 = 0
-
 0/mask = /pixel_mask
 0/mask_file = mask.h5
-mask_good = 0x00
-mask_bad  = 0xFF\
 """
 
 print(template.format(**metadata))
