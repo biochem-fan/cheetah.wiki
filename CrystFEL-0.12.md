@@ -6,7 +6,7 @@ This is not part of the tutorial; this is my notes on installation and results o
 
 Installation was performed in the same way as [[CrystFEL-0.11#crystfel-011-1]].
 
-## Testing
+## Testing:
 
 ### Can we refine the detector distance?
 
@@ -76,7 +76,7 @@ Group all:
    Mean absolute reflection excitation error (3190 measurements) = +0.007525 nm^-1
 ```
 
-Again, the RMSD is not very useful, but the number of "measurements" seems highest at the right distance.
+Again, the residual is not very useful, but the number of "measurements" seems highest at the right distance.
 
 Let's refine at the `-l0 --camera-length` level.
 
@@ -118,3 +118,112 @@ sacla-24feb-shimada-512-mille.log:      q1:    0.051    0.047   -0.909        0.
 The shift seems consistent across all Z.
 
 `q2/corner` changed from (36.444, 497.856) to (37.395, 498.794) px. When this dataset was initially processed with CrystFEL 0.10.2, `detector-shift` moved it to (36.709, 498.136) px.
+
+I took the refined 50.4 mm geometry and varied the camera distances again.
+
+```bash
+$ ln -s ../center-test/sacla-24feb-shimada-504-mille.geom orig.geom
+$ for len in `seq 498 1 506`; do sed 's/clen.*/clen = 0.0'$len'/' orig.geom > sacla-24feb-shimada-$len.geom; done
+```
+
+The result of the second round:
+
+```bash
+$ index_rate *.stream
+xg-198167-1-498.stream  476 403 84.6639
+xg-198167-1-500.stream  476 410 86.1345
+xg-198167-1-501.stream  476 408 85.7143
+xg-198167-1-502.stream  476 413 86.7647
+xg-198167-1-503.stream  476 413 86.7647
+xg-198167-1-504.stream  476 416 87.395
+xg-198167-1-505.stream  476 414 86.9748
+xg-198167-1-506.stream  476 422 88.6555
+
+$ for f in *.stream; do echo -n $f" "; sh ~/scripts/cell.sh $f; done
+xg-198167-1-498.stream  78.52  78.52  37.63  90.00  90.00  90.00 sigma   0.31   0.31   0.31   0.00   0.00   0.00
+xg-198167-1-500.stream  78.79  78.79  37.77  90.00  90.00  90.00 sigma   0.31   0.31   0.32   0.00   0.00   0.00
+xg-198167-1-501.stream  78.94  78.94  37.84  90.00  90.00  90.00 sigma   0.30   0.30   0.31   0.00   0.00   0.00
+xg-198167-1-502.stream  79.09  79.09  37.89  90.00  90.00  90.00 sigma   0.31   0.31   0.33   0.00   0.00   0.00
+xg-198167-1-503.stream  79.22  79.22  37.97  90.00  90.00  90.00 sigma   0.31   0.31   0.34   0.00   0.00   0.00
+xg-198167-1-504.stream  79.35  79.35  38.04  90.00  90.00  90.00 sigma   0.32   0.32   0.33   0.00   0.00   0.00
+xg-198167-1-505.stream  79.49  79.49  38.12  90.00  90.00  90.00 sigma   0.32   0.32   0.34   0.00   0.00   0.00
+xg-198167-1-506.stream  79.63  79.63  38.19  90.00  90.00  90.00 sigma   0.33   0.33   0.33   0.00   0.00   0.00
+
+$ for z in 498 `seq 500 1 506`; do echo ==DISTANCE $z mm ==; ~/packages/crystfel-0.12.0/build/show_residuals -g sacla-24feb-shimada-$z.geom mille-xg-198167-1-$z/mille-data.bin 2>&1 | grep "Group all" -A3; done
+==DISTANCE 498 mm ==
+Group all:
+   Mean spot deviation in x-direction (7717 measurements) = +6.707212 µm
+   Mean spot deviation in y-direction (7717 measurements) = +1.759375 µm
+   Mean absolute reflection excitation error (7717 measurements) = +0.005294 nm^-1
+==DISTANCE 500 mm ==
+Group all:
+   Mean spot deviation in x-direction (7990 measurements) = +5.962829 µm
+   Mean spot deviation in y-direction (7990 measurements) = +1.401687 µm
+   Mean absolute reflection excitation error (7990 measurements) = +0.004252 nm^-1
+==DISTANCE 501 mm ==
+Group all:
+   Mean spot deviation in x-direction (8103 measurements) = +7.866548 µm
+   Mean spot deviation in y-direction (8103 measurements) = +2.028132 µm
+   Mean absolute reflection excitation error (8103 measurements) = +0.003852 nm^-1
+==DISTANCE 502 mm ==
+Group all:
+   Mean spot deviation in x-direction (8255 measurements) = +7.467344 µm
+   Mean spot deviation in y-direction (8255 measurements) = +2.022598 µm
+   Mean absolute reflection excitation error (8255 measurements) = +0.003659 nm^-1
+==DISTANCE 503 mm ==
+Group all:
+   Mean spot deviation in x-direction (8251 measurements) = +9.551692 µm
+   Mean spot deviation in y-direction (8251 measurements) = +1.840597 µm
+   Mean absolute reflection excitation error (8251 measurements) = +0.003457 nm^-1
+==DISTANCE 504 mm ==
+Group all:
+   Mean spot deviation in x-direction (8345 measurements) = +10.106625 µm
+   Mean spot deviation in y-direction (8345 measurements) = +1.462461 µm
+   Mean absolute reflection excitation error (8345 measurements) = +0.003464 nm^-1
+==DISTANCE 505 mm ==
+Group all:
+   Mean spot deviation in x-direction (8440 measurements) = +8.617606 µm
+   Mean spot deviation in y-direction (8440 measurements) = +1.287564 µm
+   Mean absolute reflection excitation error (8440 measurements) = +0.003610 nm^-1
+==DISTANCE 506 mm ==
+Group all:
+   Mean spot deviation in x-direction (8454 measurements) = +8.581401 µm
+   Mean spot deviation in y-direction (8454 measurements) = +0.901949 µm
+   Mean absolute reflection excitation error (8454 measurements) = +0.003847 nm^-1
+```
+
+Both the index rate and the residual improved.
+
+But the number of measurements is not the highest at the right distance. Perhaps we have over-predictions when the distance is off?
+
+```bash
+$ for z in 498 `seq 500 1 506`; do
+    ~/packages/crystfel-0.12.0/build/align_detector -g sacla-24feb-shimada-$z.geom \
+    -o sacla-24feb-shimada-$z-mille.geom mille-xg-198167-1-$z/mille-data.bin \
+    -l0 --camera-length --panel-totals 2>&1 > sacla-24feb-shimada-$z-mille.log
+done
+
+$ grep q1 sacla-24feb-shimada-*-mille.log # The unit is mm.
+sacla-24feb-shimada-498-mille.log:      q1:    0.008    0.001    0.541        0.000°    0.000°    0.000°
+sacla-24feb-shimada-500-mille.log:      q1:    0.007    0.002    0.349        0.000°    0.000°    0.000°
+sacla-24feb-shimada-501-mille.log:      q1:    0.010    0.002    0.270        0.000°    0.000°    0.000°
+sacla-24feb-shimada-502-mille.log:      q1:    0.009    0.002    0.171        0.000°    0.000°    0.000°
+sacla-24feb-shimada-503-mille.log:      q1:    0.012    0.002    0.094        0.000°    0.000°    0.000°
+sacla-24feb-shimada-504-mille.log:      q1:    0.012    0.002   -0.013        0.000°    0.000°    0.000°
+sacla-24feb-shimada-505-mille.log:      q1:    0.011    0.002   -0.103        0.000°    0.000°    0.000°
+sacla-24feb-shimada-506-mille.log:      q1:    0.011    0.001   -0.192        0.000°    0.000°    0.000°
+
+$ grep q1/coffset *mille.geom # z + coffset added manually
+sacla-24feb-shimada-498-mille.geom:q1/coffset = 0.000353 # 50.153 mm
+sacla-24feb-shimada-500-mille.geom:q1/coffset = 0.000161 # 50.161 mm
+sacla-24feb-shimada-501-mille.geom:q1/coffset = 0.000082 # 50.182 mm
+sacla-24feb-shimada-502-mille.geom:q1/coffset = -0.000017 # 50.183 mm
+sacla-24feb-shimada-503-mille.geom:q1/coffset = -0.000094 # 50.206 mm
+sacla-24feb-shimada-504-mille.geom:q1/coffset = -0.000201 # 50.199 mm
+sacla-24feb-shimada-505-mille.geom:q1/coffset = -0.000291 # 50.209 mm
+sacla-24feb-shimada-506-mille.geom:q1/coffset = -0.000380 # 50.220 mm
+```
+
+Thus, when the beam center is better, the convergence radius of the distance is larger.
+
+The beam center also looks converged to a subpixel level.
