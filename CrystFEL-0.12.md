@@ -192,7 +192,7 @@ Group all:
    Mean absolute reflection excitation error (8454 measurements) = +0.003847 nm^-1
 ```
 
-Both the index rate and the residual improved. Note that `show_residual` prints mean residuals, not RMSDs! Thus, the numbers cannot be compared with the outputs from `geoptimiser` or `dials.refine`.
+Both the index rate and the residual improved. Note that `show_residual` prints mean residuals, not RMSDs! Thus, the numbers cannot be compared with the outputs from `geoptimiser` or `dials.refine`. I wrote [a script to calculate RMSDs](https://gist.github.com/biochem-fan/f508c830a516245f8c8ee97fee34702e).
 
 But the number of measurements is not the highest at the right distance. Perhaps we have over-predictions when the distance is off?
 
