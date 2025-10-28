@@ -15,7 +15,7 @@ WARNING: There are statements at the end of the geometry file which have no effe
 
 The message says WARNING but this is a fatal error.
 
-Furthermore, stream files written by CrystFEL >= 0.11 are unreadable in CrystFEL 0.10.x (e.g. `cell_explorer`, `process_hkl` and `partialator`), because stream files has a geometry section in the preamble and CrystFEL 0.10.x parses it even when unnecessary. Interestingly, CrystFEL 0.9.x can handle them, because CrystFEL 0.9.x does not parse the geometry in a stream file.
+Furthermore, stream files written by CrystFEL >= 0.11 are unreadable in CrystFEL 0.10.x (e.g. `cell_explorer`, `process_hkl` and `partialator`), because stream files has a geometry section in the preamble and CrystFEL 0.10.x parses it even when unnecessary. Interestingly, CrystFEL 0.9.x can handle them, because CrystFEL 0.9.x does not parse the geometry in a stream file. At SACLA, [CrystFEL 0.10.2 was patched to ignore geometry parse errors](https://github.com/biochem-fan/CrystFEL/commit/766550a7c723aa198da378863a287bcf80c526f8).
 
 CrystFEL >= 0.11 ignores `rigid_group` definitions and strips them when writing new geometry files.
 
