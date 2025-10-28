@@ -2,6 +2,25 @@
 
 This is not part of the tutorial; this is my notes on installation and results of initial evaluation.
 
+## Compatibility issues
+
+`align_detector` writes the z component even when it is 0. Thus, the resulting geometry file cannot be used in very old CrystFEL. SACLA's customized `hdfsee`, which is based on CrystFEL 0.5.4, initially had this issue but [I patched the geometry parser](https://github.com/biochem-fan/CrystFEL/commit/e4de353a5e51b16e163cb237e0c8f19a403db923).
+
+`align_detector` also writes `group` definitions (including automatically generated `group_all`). This is incompatible with CrystFEL < 0.11. Geometry files from CrystFEL >= 0.11 are unusable in CrystFEL 0.10.x, causing the following error:
+
+```
+Unrecognized field 'group_all'
+WARNING: There are statements at the end of the geometry file which have no effect because they only apply to subsequently-defined panels.
+```
+
+The message says WARNING but this is a fatal error.
+
+Furthermore, stream files written by CrystFEL >= 0.11 are unreadable in CrystFEL 0.10.x (e.g. `cell_explorer`, `process_hkl` and `partialator`), because stream files has a geometry section in the preamble and CrystFEL 0.10.x parses it even when unnecessary. Interestingly, CrystFEL 0.9.x can handle them, because CrystFEL 0.9.x does not parse the geometry in a stream file.
+
+CrystFEL >= 0.11 ignores `rigid_group` definitions and strips them when writing new geometry files.
+
+When writing new geometry files, comments are lost. [Starting in CrystFEL 0.11.1](https://github.com/taw10/crystfel/commit/068faf942d618953c4d0c16387918120f595b2d4), comments at the very beginning of a geometry file are preserved. This is still inconvenient, but better than nothing.
+
 ## Installation
 
 SACLA HPC does not have direct internet access. Thus, compilation with Meson is tricky.
