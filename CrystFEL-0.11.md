@@ -191,7 +191,7 @@ We have to comment out these lines:
 
 Otherwise CrystFEL 0.11.0 complains: "You have specified good/bad bits for mask 0 of panel q1, but not the mask location."
 
-Add this *after* panels are defined to enable geometry refinement by Millipede:
+Add this *after* panels are defined to enable geometry refinement by Millepede:
 
 ```
 group_all = q1,q2,q3,q4,q5,q6,q7,q8
