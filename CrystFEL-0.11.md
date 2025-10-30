@@ -27,6 +27,7 @@ In summary, to convert a new geometry file for use in CrystFEL 0.10, modify as f
 
 - comment out `group_*` definitions
 - change `mask0_data` to `mask`
+- change `mask0_file` to `mask_file`
 - change `mask0_goodbits` to `mask_good`
 - change `mask0_badbits` to `mask_bad`
 - (for `geoptimiser`) restore `rigid_group` definitions
