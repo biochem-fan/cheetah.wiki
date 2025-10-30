@@ -15,11 +15,29 @@ WARNING: There are statements at the end of the geometry file which have no effe
 
 The message says WARNING but this is a fatal error.
 
-Furthermore, stream files written by CrystFEL >= 0.11 are unreadable in CrystFEL 0.10.x (e.g. `cell_explorer`, `process_hkl` and `partialator`), because stream files has a geometry section in the preamble and CrystFEL 0.10.x parses it even when unnecessary. Interestingly, CrystFEL 0.9.x can handle them, because CrystFEL 0.9.x does not parse the geometry in a stream file. At SACLA, [CrystFEL 0.10.2 was patched to ignore geometry parse errors](https://github.com/biochem-fan/CrystFEL/commit/766550a7c723aa198da378863a287bcf80c526f8).
+Furthermore, stream files written by CrystFEL >= 0.11 are unreadable in CrystFEL 0.10.x (e.g. `cell_explorer`, `process_hkl` and `partialator`), because stream files has a geometry section in the preamble and CrystFEL 0.10.x parses it even when unnecessary. Interestingly, CrystFEL 0.9.x can handle them, because CrystFEL 0.9.x does not parse the geometry in a stream file. At SACLA, [CrystFEL 0.10.2 was patched to ignore geometry parse errors](https://github.com/biochem-fan/CrystFEL/commit/766550a7c723aa198da378863a287bcf80c526f8). Note that we cannot ignore errors when reading a standalone geometry file.
 
 CrystFEL >= 0.11 ignores `rigid_group` definitions and strips them when writing new geometry files.
 
 When writing new geometry files, comments are lost. [Starting in CrystFEL 0.11.1](https://github.com/taw10/crystfel/commit/068faf942d618953c4d0c16387918120f595b2d4), comments at the very beginning of a geometry file are preserved. This is still inconvenient, but better than nothing.
+
+### Converting >= 0.11 geometry for 0.10
+
+In summary, to convert a new geometry file for use in CrystFEL 0.10, modify as follows:
+
+- comment out `group_*` definitions
+- change `mask0_data` to `mask`
+- change `mask0_goodbits` to `mask_good`
+- change `mask0_badbits` to `mask_bad`
+- (for `geoptimiser`) restore `rigid_group` definitions
+
+### Converting 0.10 geometry for >= 0.11
+
+CrystFEL >= 0.11 can use (and automatically convert) old geometry files.
+
+`group` definitions are automatically generated, assuming there is no detector hierarchy.
+This is sufficient for single panel detectors and MPCCD.
+For CITIUS 20.2M with SSS blocks, you should manually restore the full group definitions.
 
 ## Installation
 
